@@ -425,9 +425,7 @@ Future<Map<String, dynamic>> audit(
       if (seriesId == null) {
         final keyword =
             options['keyword'] ??
-            (rule.id == 'anime1'
-                ? '異世界'
-                : rule.id == 'animoe'
+            (rule.id == 'animoe'
                 ? '海'
                 : rule.id == 'aniwatch'
                 ? 'Re'

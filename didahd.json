@@ -38,6 +38,9 @@
       "op": "episodes",
       "listSelectors": [
         "ul.myui-content__list"
+      ],
+      "tabSelectors": [
+        "a[data-toggle='tab'][href^='#playlist']"
       ]
     }
   ],
@@ -86,6 +89,11 @@
             "goal": "video",
             "followEmbeddedPlayer": true,
             "timeoutMs": 45000
+          },
+          {
+            "op": "regex",
+            "pattern": "^(?!https?://psstatic\\.cdn\\.bcebos\\.com/basics/chat/)(https?://\\S+)$",
+            "ignoreCase": true
           }
         ],
         [
@@ -95,6 +103,11 @@
             "url": "{episodeId:raw}",
             "followEmbeddedPlayer": true,
             "timeoutMs": 45000
+          },
+          {
+            "op": "regex",
+            "pattern": "^(?!https?://psstatic\\.cdn\\.bcebos\\.com/basics/chat/)(https?://\\S+)$",
+            "ignoreCase": true
           }
         ]
       ]

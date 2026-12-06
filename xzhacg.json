@@ -1,0 +1,56 @@
+{
+  "format": "anx-rule/2",
+  "id": "xzhacg",
+  "name": "星之海动漫",
+  "baseUrl": "https://xzhacg.com",
+  "iconUrl": "https://xzhacg.com/usr/themes/QMHY/assets/images/favicon.png",
+  "description": "搜索星之海动漫，按站点线路选集并通过 WebView 加载播放器。",
+  "useWebview": true,
+  "search": [
+    {
+      "op": "fetch",
+      "url": "/search/{keyword}/"
+    },
+    {
+      "op": "searchList",
+      "selectors": ["a.video-post[href*='/anime/']"],
+      "titleSelector": ".video-post-content h3",
+      "imageSelector": ".media-content",
+      "imageAttr": "data-xurl"
+    }
+  ],
+  "detail": [
+    {
+      "op": "follow"
+    },
+    {
+      "op": "setVar",
+      "name": "detailHtml",
+      "value": "{url:raw}"
+    },
+    {
+      "op": "select",
+      "css": "#ze-source-switcher button[data-ep='0']",
+      "attr": "html"
+    },
+    {
+      "op": "replace",
+      "input": "{detailHtml:raw}",
+      "regex": true,
+      "pattern": "<button\\b[^>]*\\bdata-ep=\"0\"[^>]*>[\\s\\S]*?</button>",
+      "replacement": "<a href=\"{seriesId:raw}\">{url:raw}</a>"
+    },
+    {
+      "op": "episodes",
+      "listSelectors": ["#ze-source-switcher .episode-grid"],
+      "tabSelectors": ["#ze-source-tab [data-rawname]", "#ze-nowbar-src"]
+    }
+  ],
+  "play": [
+    {
+      "op": "sniff",
+      "goal": "video",
+      "url": "{episodeId:raw}"
+    }
+  ]
+}

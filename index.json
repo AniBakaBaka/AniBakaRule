@@ -2,13 +2,13 @@
   "format": "anx-rulehub/2",
   "title": "AniBaka 规则库",
   "intro": "提供各动漫站点的搜索、详情、播放解析规则，支持在 App 内一键安装。",
-  "synced": "2026-11-16T12:58:25.416Z",
+  "synced": "2026-12-06T03:42:05.729Z",
   "entries": [
     {
       "key": "7sefun",
       "title": "七色番",
       "by": "anibaka",
-      "rev": 9,
+      "rev": 11,
       "intro": "七色番提供最新番剧TV、剧场版在线高速播放，每日及时更新，是动漫迷的不二选择！",
       "site": "https://www.7sefun.top/",
       "badge": "https://www.7sefun.top/pc/img/favicon.ico",
@@ -19,7 +19,7 @@
       ],
       "ref": "7sefun.json",
       "engine": "anx-rule/2",
-      "contentHash": "d074734d6abbb0a10ae2249afa67a79d2deb37131c802ead4a2a517c53bd3509"
+      "contentHash": "42b467e34beb003e3f67928c90cccd84a4e10f9eadb391736c5eacd56850d574"
     },
     {
       "key": "cyfz",
@@ -32,7 +32,8 @@
       "labels": [
         "anime",
         "无广告",
-        "高清"
+        "高清",
+        "连接异常"
       ],
       "ref": "cyfz.json",
       "engine": "anx-rule/2",
@@ -49,7 +50,8 @@
       "labels": [
         "anime",
         "有广告",
-        "高清"
+        "高清",
+        "访问受限"
       ],
       "ref": "5dm.json",
       "engine": "anx-rule/2",
@@ -60,14 +62,14 @@
       "title": "佩可爱动漫 (peko.love)",
       "by": "auto-generator",
       "rev": 10,
-      "rev": 10,
       "intro": "佩可爱动漫 (peko.love)，为您提供优质的动漫在线播放与分享。",
       "site": "https://ani.pekolove.net/",
       "badge": "https://ani.pekolove.net/wp-content/uploads/cropped-acglogo2-2-32x32.png",
       "labels": [
         "anime",
         "有广告",
-        "高清"
+        "高清",
+        "站点验证"
       ],
       "ref": "ani_pekolove.json",
       "engine": "anx-rule/2",
@@ -84,7 +86,8 @@
       "labels": [
         "anime",
         "少广告",
-        "高清"
+        "高清",
+        "搜索需验证"
       ],
       "ref": "lm6.json",
       "engine": "anx-rule/2",
@@ -151,7 +154,8 @@
       "labels": [
         "anime",
         "少广告",
-        "高清"
+        "高清",
+        "播放需验证"
       ],
       "ref": "tvtfun.json",
       "engine": "anx-rule/2",
@@ -185,7 +189,8 @@
       "labels": [
         "anime",
         "少广告",
-        "超清"
+        "超清",
+        "搜索需验证"
       ],
       "ref": "agekkkk.json",
       "engine": "anx-rule/2",
@@ -195,24 +200,24 @@
       "key": "didahd",
       "title": "嘀嗒影视 (Dida HD)",
       "by": "auto-generator",
-      "rev": 7,
+      "rev": 8,
       "intro": "专注高分电影，高清HD在线，极速秒播不卡顿！",
       "site": "https://www.didahd.xyz/",
       "badge": "https://www.didahd.xyz/template/mytheme/statics/img/newfavicon.png",
       "labels": [
         "anime",
         "少广告",
-        "超清"
+        "超清",
+        "部分线路失效"
       ],
       "ref": "didahd.json",
       "engine": "anx-rule/2",
-      "contentHash": "d1c7c5d7a026d7309791f063094e4cef1205793202a37f84701cd7d3d2d6474f"
+      "contentHash": "8bf31299a4970e8b5ebd0da05a8606d72c4a6da4c9f30abb0b47bc719a489510"
     },
     {
       "key": "anime7",
       "title": "Anime7 动画线上看",
       "by": "auto-generator",
-      "rev": 6,
       "rev": 6,
       "intro": "Anime7 动画线上看，提供日韩动漫、剧场版、国产动漫等高清在线观看。含广告。",
       "site": "https://anime7.top/",
@@ -220,7 +225,8 @@
       "labels": [
         "anime",
         "有广告",
-        "高清"
+        "高清",
+        "暂不可用"
       ],
       "ref": "anime7.json",
       "engine": "anx-rule/2",
@@ -280,7 +286,7 @@
       "key": "xifanacg",
       "title": "Xifanacg",
       "by": "anibaka",
-      "rev": 5,
+      "rev": 6,
       "intro": "稀饭动漫 Next 视频源，源网址 https://next.xifanacg.com/",
       "site": "https://next.xifanacg.com/",
       "badge": "https://next.xifanacg.com/favicon.ico",
@@ -291,7 +297,7 @@
       ],
       "ref": "xifanacg.json",
       "engine": "anx-rule/2",
-      "contentHash": "16bcac203f90bb0c499ba43ee1de3b3ecd95bd3e6512a295f42e0ec5ee15a778"
+      "contentHash": "d6cabcc08bc4a53bb713e4032fdcd12af124993227f26e872bba5e1830955437"
     },
     {
       "key": "age",
@@ -315,7 +321,6 @@
       "title": "西瓜卡通",
       "by": "anibaka",
       "rev": 9,
-      "rev": 9,
       "intro": "西瓜卡通视频源，源网址www.xgcartoon.com",
       "site": "https://www.xgcartoon.com/",
       "badge": "https://www.xgcartoon.com/xgct/icon/favicon-32x32.png",
@@ -332,52 +337,54 @@
       "key": "2kdm",
       "title": "MuteFun动漫 (2kdm)",
       "by": "auto-generator",
-      "rev": 6,
+      "rev": 8,
       "intro": "MuteFun动漫网站-无声乐趣，提供日漫、美漫、特摄、日剧等高清在线观看。",
-      "site": "https://www.2kdm.com/",
+      "site": "https://www.mutedm.com/",
       "badge": "https://image1.ljcdn.com/materials/cmsapi/1a5b58f50c23e5475dc6a8bb827035e2.png",
       "labels": [
         "anime",
         "无广告",
-        "高清"
+        "高清",
+        "搜索需验证"
       ],
       "ref": "2kdm.json",
       "engine": "anx-rule/2",
-      "contentHash": "3e6131fb53acb1253297229aa82c33a8d2fd4da09cc29a210684274a7e1b962a"
+      "contentHash": "9652adc0b45a0d4391fd9b2439c8fc484e656065182b78ab137a861ac0e1e097"
     },
     {
       "key": "gugu",
       "title": "咕咕番",
       "by": "anibaka",
-      "rev": 4,
-      "intro": "咕咕番视频源，源网址gugu3.com，提供大量日漫番剧资源。",
-      "site": "https://www.gugu3.com/",
-      "badge": "https://www.gugu3.com/upload/site/20260506-1/a0799f74e4bced939fbbc0b79cb27671.png",
+      "rev": 5,
+      "intro": "咕咕番动漫源，支持番剧搜索和完整分集目录。站内播放器需要登录。",
+      "site": "https://gugu.fan/",
+      "badge": "https://gugu.fan/favicon.svg",
       "labels": [
         "anime",
         "少广告",
-        "高清"
+        "高清",
+        "播放需登录"
       ],
       "ref": "gugu.json",
       "engine": "anx-rule/2",
-      "contentHash": "c1e1e5ac9e39c6daaf586733fc24da30861857990fde0df103e19ba378c14444"
+      "contentHash": "5d2ffbfce9a1d894ea36f89a7f2559a1a673c6272362debb47617d9f5aa3f2bd"
     },
     {
-      "key": "anime1",
-      "title": "Anime1",
+      "key": "huazidm",
+      "title": "花子动漫",
       "by": "anibaka",
       "rev": 3,
-      "intro": "Anime1 番剧源，源网站 anime1.me，建议使用繁体中文搜索。",
-      "site": "https://anime1.me/",
-      "badge": "https://anime1.me/favicon-32x32.png",
+      "intro": "内置五个公开分类的完整片名和别名索引，可直接搜索旧番。未命中时联网查询新收录作品。",
+      "site": "https://www.huazidm.com/",
+      "badge": "https://www.huazidm.com/huazi.png",
       "labels": [
         "anime",
-        "无广告",
-        "高清"
+        "WebView",
+        "公开片库"
       ],
-      "ref": "anime1.json",
+      "ref": "huazidm.json",
       "engine": "anx-rule/2",
-      "contentHash": "a96f21f63f65154e1697b4a215efa31c03025d6a1088643ed146fbd7b6f30ddc"
+      "contentHash": "d600b63508b0b74d56415de460b48de2c0984a69ed94718c5c78551bd021b8d2"
     },
     {
       "key": "dmhy",
@@ -434,18 +441,18 @@
       "key": "fsdm02",
       "title": "番薯动漫",
       "by": "anibaka",
-      "rev": 3,
-      "intro": "番薯动漫视频源",
-      "site": "https://dm.fsdm02.com/",
+      "rev": 5,
+      "intro": "使用番薯动漫公开分类片名索引，未命中时补查首页更新。分集按官网线路排列。",
+      "site": "https://www.fsdm02.com/",
       "badge": "https://p0.ssl.qhimg.com/t016852bd7df93fb9de.png",
       "labels": [
         "anime",
-        "无广告",
-        "高清"
+        "WebView",
+        "公开片库"
       ],
       "ref": "fsdm02.json",
       "engine": "anx-rule/2",
-      "contentHash": "36d5a916995fe8e9cf51893f3993ddea3ef0896ecfadfa4fa3d7ef955316c52b"
+      "contentHash": "d9dc7bc55b85ecd54f4a69a4e54b2b15df047a14239acea0b3e1502bd306e324"
     },
     {
       "key": "mgnacg",
@@ -475,7 +482,8 @@
       "labels": [
         "anime",
         "无广告",
-        "高清"
+        "高清",
+        "部分线路失效"
       ],
       "ref": "moonci.json",
       "engine": "anx-rule/2",
@@ -507,7 +515,8 @@
       "labels": [
         "anime",
         "少广告",
-        "高清"
+        "高清",
+        "维护中"
       ],
       "ref": "ezdmw.json",
       "engine": "anx-rule/2",
@@ -539,11 +548,28 @@
       "badge": "https://www.sorani.net/favicon.ico",
       "labels": [
         "anime",
-        "高清"
+        "高清",
+        "播放需登录"
       ],
       "ref": "sorani.json",
       "engine": "anx-rule/2",
       "contentHash": "0e12842c7e7e47105acd632b67c0cea2e94e243e2c5388349f12c8a632b5b17c"
+    },
+    {
+      "key": "xzhacg",
+      "title": "星之海动漫",
+      "by": "anibaka",
+      "rev": 1,
+      "intro": "搜索星之海动漫，按站点线路选集并通过 WebView 加载播放器。",
+      "site": "https://xzhacg.com/",
+      "badge": "https://xzhacg.com/usr/themes/QMHY/assets/images/favicon.png",
+      "labels": [
+        "anime",
+        "WebView"
+      ],
+      "ref": "xzhacg.json",
+      "engine": "anx-rule/2",
+      "contentHash": "32446ae81679e5697b6258c119ee587b0cc5527ec7c5d0b219a7f1b4bf97a850"
     }
   ]
 }
