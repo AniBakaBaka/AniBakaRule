@@ -7,7 +7,7 @@ AniBaka 动漫源规则仓库，订阅索引见 [`index.json`](index.json)。
 | 规则 | 标签 | 配置 |
 | --- | --- | --- |
 | [七色番](https://www.7sefun.top/) | 少广告、高清 | [`7sefun.json`](7sefun.json) |
-| [次元番](https://www.cyfz.top/) | 无广告、高清、连接异常 | [`cyfz.json`](cyfz.json) |
+| [次元方舟](https://www.cyfz.org/) | 无广告、高清 | [`cyfz.json`](cyfz.json) |
 | [五弹幕 (5DM)](https://www.5dm.dev/) | 有广告、高清、访问受限 | [`5dm.json`](5dm.json) |
 | [佩可爱动漫 (peko.love)](https://ani.pekolove.net/) | 有广告、高清、站点验证 | [`ani_pekolove.json`](ani_pekolove.json) |
 | [路漫漫动漫](https://m.lm6.net/) | 少广告、高清、搜索需验证 | [`lm6.json`](lm6.json) |
@@ -24,14 +24,14 @@ AniBaka 动漫源规则仓库，订阅索引见 [`index.json`](index.json)。
 | [GirigiriLove Beta](https://beta.girigirilove.com/) | 高清 | [`girigirilove_beta.json`](girigirilove_beta.json) |
 | [稀饭动漫 Next](https://next.xifanacg.com/) | 少广告、高清 | [`xifanacg.json`](xifanacg.json) |
 | [AGE动漫](https://www.agedm.io/) | 少广告、高清 | [`age.json`](age.json) |
-| [西瓜卡通](https://www.xgcartoon.com/) | 无广告、高清 | [`xigua.json`](xigua.json) |
+| [西瓜卡通](https://cn.xgcartoon.com/) | 无广告、高清 | [`xigua.json`](xigua.json) |
 | [MuteFun动漫 (2kdm)](https://www.mutedm.com/) | 无广告、高清、搜索需验证 | [`2kdm.json`](2kdm.json) |
 | [咕咕番](https://gugu.fan/) | 少广告、高清、播放需登录 | [`gugu.json`](gugu.json) |
-| [花子动漫](https://www.huazidm.com/) | WebView、公开片库 | [`huazidm.json`](huazidm.json) |
+| [花子动漫](https://www.huazidm.com/) | WebView、API 搜索 | [`huazidm.json`](huazidm.json) |
 | [動漫花園](https://share.dmhy.org/) | 无广告、高清 | [`dmhy.json`](dmhy.json) |
 | [蜜柑计划](https://mikanani.me/) | 无广告、高清 | [`mikan.json`](mikan.json) |
 | [DM84](https://dmbus.cc/) | 少广告、高清 | [`dm84.json`](dm84.json) |
-| [番薯动漫](https://www.fsdm02.com/) | WebView、公开片库 | [`fsdm02.json`](fsdm02.json) |
+| [番薯动漫](https://www.fsdm02.com/) | WebView、API 搜索 | [`fsdm02.json`](fsdm02.json) |
 | [Mgnacg 橘子动漫](https://www.mgnacg.com/) | 少广告、高清 | [`mgnacg.json`](mgnacg.json) |
 | [Moonci](https://www.moonci.com/) | 无广告、高清、部分线路失效 | [`moonci.json`](moonci.json) |
 | [嘶哩嘶哩](https://www.silisilifun.com/) | 动漫 | [`silisili.json`](silisili.json) |

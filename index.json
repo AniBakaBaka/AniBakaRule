@@ -2,7 +2,7 @@
   "format": "anx-rulehub/2",
   "title": "AniBaka 规则库",
   "intro": "提供各动漫站点的搜索、详情、播放解析规则，支持在 App 内一键安装。",
-  "synced": "2026-12-06T03:42:05.729Z",
+  "synced": "2026-12-06T12:02:56.437Z",
   "entries": [
     {
       "key": "7sefun",
@@ -23,21 +23,20 @@
     },
     {
       "key": "cyfz",
-      "title": "次元番",
+      "title": "次元方舟",
       "by": "anibaka",
-      "rev": 9,
-      "intro": "次元番，提供高清动漫资源在线搜索与免费观看。",
-      "site": "https://www.cyfz.top/",
+      "rev": 10,
+      "intro": "次元方舟动漫源，支持番剧搜索、多线路选集和播放。",
+      "site": "https://www.cyfz.org/",
       "badge": "https://hec-community-online.cdn.bcebos.com/COMMENT/98d18b1002eb5dd3dd1faf88162b7045/1781019621344.png",
       "labels": [
         "anime",
         "无广告",
-        "高清",
-        "连接异常"
+        "高清"
       ],
       "ref": "cyfz.json",
       "engine": "anx-rule/2",
-      "contentHash": "9835a93fad97a82fe28bc967c53917b99cef2bf63f3e9c243e043bbdf260e3ae"
+      "contentHash": "dc1e7b1ec830affb057ea0a7554ce29a4d51d32421d09a3ffa8f2ccdf288381a"
     },
     {
       "key": "5dm",
@@ -97,8 +96,8 @@
       "key": "aniwatch",
       "title": "AniWatch 动漫",
       "by": "anibaka",
-      "rev": 5,
-      "intro": "AniWatch 动漫规则，提供高清在线动漫搜索、详情与播放解析。",
+      "rev": 6,
+      "intro": "使用站内 API 搜索和选集，从对应分集的播放器读取媒体地址。",
       "site": "https://www.aniwatch.top/",
       "badge": "https://www.aniwatch.top/favicon.ico",
       "labels": [
@@ -107,7 +106,7 @@
       ],
       "ref": "aniwatch.json",
       "engine": "anx-rule/2",
-      "contentHash": "9ec66204ec047d7aae418761fc9623867a33a9eafd9f2ce295c5d10434ea60c6"
+      "contentHash": "beb3db3dd21682c544a78679574378b1f6f01840909d33d3bbe61a723cc017c3"
     },
     {
       "key": "akianime",
@@ -147,8 +146,8 @@
       "key": "tvtfun",
       "title": "TvTFun",
       "by": "anibaka",
-      "rev": 13,
-      "intro": "TvTFun 动漫视频源。",
+      "rev": 16,
+      "intro": "通过 TvTFun API 搜索和选集。播放优先使用站方返回的媒体地址，部分分集需要站方播放验证。",
       "site": "https://www.tvtfun.net/",
       "badge": "https://www.tvtfun.net/favicon-32x32.png",
       "labels": [
@@ -159,7 +158,7 @@
       ],
       "ref": "tvtfun.json",
       "engine": "anx-rule/2",
-      "contentHash": "c566d8421abec60af047e40cf40922eb0cd362587e53323280aa59d0823c382f"
+      "contentHash": "5ad9b447f02057140595ef1ecda03e5ecd3c20fb335db39e7182b42cbce41569"
     },
     {
       "key": "ios_mifun",
@@ -182,8 +181,8 @@
       "key": "agekkkk",
       "title": "4K动漫",
       "by": "auto-generator",
-      "rev": 3,
-      "intro": "4K动漫，提供日漫、国漫、美漫和剧场版等在线资源。",
+      "rev": 4,
+      "intro": "通过站内搜索查询番剧。遇到站点验证时，在搜索页完成验证后重试。",
       "site": "https://cn.agekkkk.com/",
       "badge": "https://cn.agekkkk.com/template/the4/statics/img/favicon.ico",
       "labels": [
@@ -194,7 +193,7 @@
       ],
       "ref": "agekkkk.json",
       "engine": "anx-rule/2",
-      "contentHash": "739923dde78342d943ef8a6439335a3e708dfeb85ec4d1d5e231e2a61d30d388"
+      "contentHash": "72a113068f840dde314d9fcdf73797b5992e6ccbc42e317246479b91d481738f"
     },
     {
       "key": "didahd",
@@ -320,10 +319,10 @@
       "key": "xigua",
       "title": "西瓜卡通",
       "by": "anibaka",
-      "rev": 9,
-      "intro": "西瓜卡通视频源，源网址www.xgcartoon.com",
-      "site": "https://www.xgcartoon.com/",
-      "badge": "https://www.xgcartoon.com/xgct/icon/favicon-32x32.png",
+      "rev": 10,
+      "intro": "使用西瓜卡通中文站搜索和选集，通过站方访客播放接口解析当前分集。",
+      "site": "https://cn.xgcartoon.com/",
+      "badge": "https://cn.xgcartoon.com/xgct/icon/favicon-32x32.png",
       "labels": [
         "anime",
         "无广告",
@@ -331,7 +330,7 @@
       ],
       "ref": "xigua.json",
       "engine": "anx-rule/2",
-      "contentHash": "4c9abddd9871be8db90106e9f2936ff52508ca3f1129bfadc406263f5bc17b06"
+      "contentHash": "165f3fdbf43ff3c54969f15218102f3f6b6b754b6199d862b44dded6ae5af70d"
     },
     {
       "key": "2kdm",
@@ -373,18 +372,18 @@
       "key": "huazidm",
       "title": "花子动漫",
       "by": "anibaka",
-      "rev": 3,
-      "intro": "内置五个公开分类的完整片名和别名索引，可直接搜索旧番。未命中时联网查询新收录作品。",
+      "rev": 4,
+      "intro": "通过花子动漫目录 API 按片名或别名搜索，并由站方接口提供分集和播放地址。",
       "site": "https://www.huazidm.com/",
       "badge": "https://www.huazidm.com/huazi.png",
       "labels": [
         "anime",
         "WebView",
-        "公开片库"
+        "API 搜索"
       ],
       "ref": "huazidm.json",
       "engine": "anx-rule/2",
-      "contentHash": "d600b63508b0b74d56415de460b48de2c0984a69ed94718c5c78551bd021b8d2"
+      "contentHash": "b79e4d34262ba7949c3abd6e1537c918969b279d05e77c5cb1e683a462b8cf0a"
     },
     {
       "key": "dmhy",
@@ -441,18 +440,18 @@
       "key": "fsdm02",
       "title": "番薯动漫",
       "by": "anibaka",
-      "rev": 5,
-      "intro": "使用番薯动漫公开分类片名索引，未命中时补查首页更新。分集按官网线路排列。",
+      "rev": 6,
+      "intro": "通过番薯动漫搜索建议 API 查询，分集和播放使用站方详情页和播放器。",
       "site": "https://www.fsdm02.com/",
       "badge": "https://p0.ssl.qhimg.com/t016852bd7df93fb9de.png",
       "labels": [
         "anime",
         "WebView",
-        "公开片库"
+        "API 搜索"
       ],
       "ref": "fsdm02.json",
       "engine": "anx-rule/2",
-      "contentHash": "d9dc7bc55b85ecd54f4a69a4e54b2b15df047a14239acea0b3e1502bd306e324"
+      "contentHash": "5bcb628e92938009495dd43b93551f2b55902a00797765237a476d25e56a4c7b"
     },
     {
       "key": "mgnacg",
@@ -475,8 +474,8 @@
       "key": "moonci",
       "title": "Moonci",
       "by": "anibaka",
-      "rev": 5,
-      "intro": "Moonci 动漫视频源。",
+      "rev": 7,
+      "intro": "支持月之祠的片名和别名搜索。站内解析失败时，可通过该集标注的稀饭动漫线路取流。",
       "site": "https://www.moonci.com/",
       "badge": "https://www.moonci.com/favicon.ico",
       "labels": [
@@ -487,7 +486,7 @@
       ],
       "ref": "moonci.json",
       "engine": "anx-rule/2",
-      "contentHash": "bd5a7b1d11049c837307a1cc14afad20937733bc819d78164e436267ac754d6a"
+      "contentHash": "61a5642bf97a3c70b079d13abc7785e62949b9a56982420cfb9ac2077b999283"
     },
     {
       "key": "silisili",

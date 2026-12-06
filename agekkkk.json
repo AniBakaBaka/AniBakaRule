@@ -4,7 +4,7 @@
   "name": "4K动漫",
   "baseUrl": "https://cn.agekkkk.com",
   "iconUrl": "https://cn.agekkkk.com/template/the4/statics/img/favicon.ico",
-  "description": "4K动漫，提供日漫、国漫、美漫和剧场版等在线资源。",
+  "description": "通过站内搜索查询番剧。遇到站点验证时，在搜索页完成验证后重试。",
   "headers": {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
     "Accept": "*/*",
@@ -13,11 +13,23 @@
   "useWebview": true,
   "search": [
     {
-      "op": "fetch",
-      "url": "/search/{keyword}-------------.html"
-    },
-    {
-      "op": "maccmsVerify"
+      "op": "first",
+      "branches": [
+        [
+          {
+            "op": "sniff",
+            "goal": "html",
+            "url": "/search/-------------.html?wd={keyword}",
+            "timeoutMs": 12000
+          }
+        ],
+        [
+          {
+            "op": "fetch",
+            "url": "/search/-------------.html?wd={keyword}"
+          }
+        ]
+      ]
     },
     {
       "op": "searchList",
@@ -27,7 +39,8 @@
       "linkSelector": "h4.title > a",
       "titleSelector": "h4.title > a",
       "imageSelector": "a[data-original]",
-      "imageAttr": "data-original"
+      "imageAttr": "data-original",
+      "verificationSelector": ".verify_submit"
     }
   ],
   "detail": [
@@ -47,39 +60,27 @@
   ],
   "play": [
     {
-      "op": "follow"
-    },
-    {
       "op": "first",
       "branches": [
         [
           {
-            "op": "playerAaaa",
-            "var": "player_aaaa",
-            "key": "url"
+            "op": "follow"
+          },
+          {
+            "op": "playerAaaa"
           },
           {
             "op": "regex",
-            "pattern": "^(https?://\\S+\\.(?:m3u8|mp4)(?:[?#]\\S*)?)$",
-            "group": 1
-          }
-        ],
-        [
-          {
-            "op": "select",
-            "css": "iframe",
-            "attr": "src"
-          },
-          {
-            "op": "sniff",
-            "goal": "video"
+            "pattern": "^(https?://[^\\s]+\\.(?:m3u8|mp4)(?:[?#][^\\s]*)?)$"
           }
         ],
         [
           {
             "op": "sniff",
             "goal": "video",
-            "url": "{episodeId:raw}"
+            "url": "{episodeId:raw}",
+            "followEmbeddedPlayer": true,
+            "timeoutMs": 25000
           }
         ]
       ]
@@ -92,5 +93,6 @@
         "Referer": "https://cn.agekkkk.com/"
       }
     }
-  ]
+  ],
+  "nativeWebviewUserAgent": true
 }

@@ -1,13 +1,13 @@
 {
   "format": "anx-rule/2",
   "id": "cyfz",
-  "name": "次元番",
-  "baseUrl": "https://www.cyfz.top",
+  "name": "次元方舟",
+  "baseUrl": "https://www.cyfz.org",
   "iconUrl": "https://hec-community-online.cdn.bcebos.com/COMMENT/98d18b1002eb5dd3dd1faf88162b7045/1781019621344.png",
-  "description": "次元番，提供高清动漫资源在线搜索与免费观看。",
+  "description": "次元方舟动漫源，支持番剧搜索、多线路选集和播放。",
   "headers": {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-    "Referer": "https://www.cyfz.top/"
+    "Referer": "https://www.cyfz.org/"
   },
   "search": [
     {
@@ -28,7 +28,16 @@
   ],
   "detail": [
     {
-      "op": "follow"
+      "op": "replace",
+      "pattern": "^https?://(?:www\\.)?cyfz\\.top(?=/pages/)",
+      "regex": true,
+      "replacement": "{baseUrl:raw}"
+    },
+    {
+      "op": "follow",
+      "headers": {
+        "Referer": "{baseUrl:raw}/"
+      }
     },
     {
       "op": "episodes",
@@ -43,11 +52,20 @@
   ],
   "play": [
     {
+      "op": "replace",
+      "pattern": "^https?://(?:www\\.)?cyfz\\.top(?=/vodplay/)",
+      "regex": true,
+      "replacement": "{baseUrl:raw}"
+    },
+    {
       "op": "first",
       "branches": [
         [
           {
-            "op": "follow"
+            "op": "follow",
+            "headers": {
+              "Referer": "{baseUrl:raw}/"
+            }
           },
           {
             "op": "first",
@@ -89,7 +107,7 @@
                       {
                         "op": "follow",
                         "headers": {
-                          "Referer": "https://www.cyfz.top/"
+                          "Referer": "{baseUrl:raw}/"
                         }
                       },
                       {
@@ -114,7 +132,7 @@
                       {
                         "op": "follow",
                         "headers": {
-                          "Referer": "https://www.cyfz.top/"
+                          "Referer": "{baseUrl:raw}/"
                         }
                       },
                       {
@@ -141,7 +159,7 @@
           {
             "op": "sniff",
             "goal": "video",
-            "url": "{episodeId:raw}",
+            "url": "{url:raw}",
             "followEmbeddedPlayer": true,
             "timeoutMs": 30000
           }

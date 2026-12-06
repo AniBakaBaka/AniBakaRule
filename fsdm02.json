@@ -1,0 +1,88 @@
+{
+  "format": "anx-rule/2",
+  "id": "fsdm02",
+  "name": "番薯动漫",
+  "baseUrl": "https://www.fsdm02.com",
+  "iconUrl": "https://p0.ssl.qhimg.com/t016852bd7df93fb9de.png",
+  "description": "通过番薯动漫搜索建议 API 查询，分集和播放使用站方详情页和播放器。",
+  "useWebview": true,
+  "search": [
+    {
+      "op": "fetch",
+      "url": "/index.php/ajax/suggest?mid=1&wd={keyword}&limit=20"
+    },
+    {
+      "op": "jsonSeries",
+      "listPath": "list",
+      "idKey": "id",
+      "nameKey": "name",
+      "imageKey": "pic",
+      "urlKey": "detail_link"
+    }
+  ],
+  "detail": [
+    {
+      "op": "first",
+      "branches": [
+        [
+          {
+            "op": "regex",
+            "pattern": "/(voddetail/[A-Za-z0-9_-]+\\.html)(?:[?#].*)?$"
+          }
+        ],
+        [
+          {
+            "op": "baseN",
+            "alphabet": "Jksw7DXaeFTjl2HRZoqtPgp0NUdiv6AMuKVYmLQWf19IEhxzCnr35GObc48ByS",
+            "suffix": "JJJJJJJ"
+          },
+          {
+            "op": "regex",
+            "pattern": "^([A-Za-z0-9]{7})J*$"
+          },
+          {
+            "op": "template",
+            "value": "voddetail/{url:raw}k.html"
+          }
+        ]
+      ]
+    },
+    {
+      "op": "fetch",
+      "url": "/{url:raw}"
+    },
+    {
+      "op": "episodes",
+      "listSelectors": [
+        ".module-play-list-content"
+      ],
+      "tabSelectors": [
+        "#y-playList .tab-item"
+      ],
+      "tabAttr": "data-dropdown-value"
+    }
+  ],
+  "play": [
+    {
+      "op": "first",
+      "branches": [
+        [
+          {
+            "op": "regex",
+            "pattern": "^(https?://(?![^/]+/vodplay/)[^\\s]+)$",
+            "filterHlsAds": true
+          }
+        ],
+        [
+          {
+            "op": "sniff",
+            "url": "{episodeId:raw}",
+            "goal": "video",
+            "followEmbeddedPlayer": true,
+            "timeoutMs": 25000
+          }
+        ]
+      ]
+    }
+  ]
+}

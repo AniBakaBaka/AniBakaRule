@@ -2,12 +2,12 @@
   "format": "anx-rule/2",
   "id": "xigua",
   "name": "西瓜卡通",
-  "baseUrl": "https://www.xgcartoon.com",
-  "iconUrl": "https://www.xgcartoon.com/xgct/icon/favicon-32x32.png",
-  "description": "西瓜卡通视频源，源网址www.xgcartoon.com",
+  "baseUrl": "https://cn.xgcartoon.com",
+  "iconUrl": "https://cn.xgcartoon.com/xgct/icon/favicon-32x32.png",
+  "description": "使用西瓜卡通中文站搜索和选集，通过站方访客播放接口解析当前分集。",
   "useWebview": true,
   "headers": {
-    "Referer": "https://www.xgcartoon.com/"
+    "Referer": "https://cn.xgcartoon.com/"
   },
   "search": [
     {
@@ -22,13 +22,19 @@
       "linkSelector": "",
       "titleSelector": ".topic-list-item__info > .h3",
       "imageSelector": "amp-img",
-      "imageAttr": "src"
+      "imageAttr": "src",
+      "keywordMatch": true
     }
   ],
   "detail": [
     {
-      "op": "fetch",
-      "url": "{seriesId:raw}"
+      "op": "replace",
+      "pattern": "^https?://(?:www\\.|cn\\.)?xgcartoon\\.com(?=/detail/)",
+      "regex": true,
+      "replacement": "{baseUrl:raw}"
+    },
+    {
+      "op": "follow"
     },
     {
       "op": "episodes",
@@ -40,40 +46,40 @@
   "play": [
     {
       "op": "regex",
-      "pattern": "^(?:https?://[^/?#]+)?(?:/user/page_direct\\?[^#]*?chapter_id=|/video/[^/?#]+/)([A-Za-z0-9_-]+)(?:\\.html)?(?:[&#][^#]*)?$",
-      "group": 1
+      "pattern": "^(?:https?://(?:(?:www\\.|cn\\.)?xgcartoon\\.com|www\\.cnxgct\\.com))?(?:/user/page_direct\\?(?:[^&#]*&)*chapter_id=|/video/[^/?#]+/)([A-Za-z0-9_-]+)(?:\\.html)?(?:[&#].*)?$"
     },
     {
-      "op": "template",
-      "value": "https://www.xgcartoon.com/user/amp/content_pframe_url?chapter_id={url:raw}&level=middle&expires=3600"
-    },
-    {
-      "op": "regex",
-      "pattern": "^(https://www\\.xgcartoon\\.com/user/amp/content_pframe_url\\?chapter_id=[A-Za-z0-9_-]+&level=middle&expires=3600)$",
-      "group": 1
+      "op": "replace",
+      "regex": true,
+      "pattern": "^.+$",
+      "replacement": "{baseUrl:raw}/user/amp/content_pframe_url?chapter_id={url}&level=low&expires=3600"
     },
     {
       "op": "follow"
     },
     {
       "op": "json",
-      "path": "data"
+      "path": "data.url|data.player_url|data.pframe_url|data.video_url|data"
     },
     {
       "op": "regex",
-      "pattern": "^https://pframe\\.xgcartoon\\.com/pframe/player\\.htm\\?vid=([a-f0-9]+-[a-f0-9]+-[a-f0-9]+-[a-f0-9]+-[a-f0-9]+)(?:&[^\\s]*)?$",
-      "group": 1,
-      "ignoreCase": true
+      "pattern": "^(https://pframe\\.xgcartoon\\.com/pframe/player\\.htm\\?[^\\s]+)$"
     },
     {
-      "op": "template",
-      "value": "https://xgct-video.bzcdn.net/{url:raw}/playlist.m3u8"
+      "op": "query",
+      "name": "vid",
+      "input": "{url:raw}"
     },
     {
       "op": "regex",
-      "pattern": "^(https://xgct-video\\.bzcdn\\.net/[a-f0-9]+-[a-f0-9]+-[a-f0-9]+-[a-f0-9]+-[a-f0-9]+/playlist\\.m3u8)$",
-      "group": 1,
+      "pattern": "^([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$",
       "ignoreCase": true
+    },
+    {
+      "op": "replace",
+      "regex": true,
+      "pattern": "^.+$",
+      "replacement": "https://xgct-video.bzcdn.net/{url:raw}/playlist.m3u8"
     }
   ]
 }

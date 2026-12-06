@@ -4,7 +4,7 @@
   "name": "AniWatch 动漫",
   "baseUrl": "https://www.aniwatch.top",
   "iconUrl": "https://www.aniwatch.top/favicon.ico",
-  "description": "AniWatch 动漫规则，提供高清在线动漫搜索、详情与播放解析。",
+  "description": "使用站内 API 搜索和选集，从对应分集的播放器读取媒体地址。",
   "headers": {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
     "Referer": "https://www.aniwatch.top/"
@@ -28,12 +28,16 @@
   "detail": [
     {
       "op": "regex",
-      "pattern": "(\\d+)",
-      "group": 1
+      "pattern": "^(?:(?:https?://www\\.aniwatch\\.top)?/anime/)?([0-9]+)/?(?:[?#].*)?$"
     },
     {
-      "op": "fetch",
-      "url": "/api/animes/{url:raw}"
+      "op": "replace",
+      "regex": true,
+      "pattern": "^.+$",
+      "replacement": "{baseUrl:raw}/api/animes/{url:raw}"
+    },
+    {
+      "op": "follow"
     },
     {
       "op": "jsonEpisodes",
@@ -52,10 +56,47 @@
       }
     },
     {
+      "op": "regex",
+      "pattern": "^(?:(?:https?://www\\.aniwatch\\.top)?/play/)?([0-9]+)/?(?:[?#].*)?$"
+    },
+    {
+      "op": "replace",
+      "regex": true,
+      "pattern": "^.+$",
+      "replacement": "{baseUrl:raw}/play/{url:raw}"
+    },
+    {
       "op": "sniff",
       "goal": "video",
-      "url": "{episodeId:raw}",
-      "timeoutMs": 10000
+      "timeoutMs": 35000
+    },
+    {
+      "op": "first",
+      "branches": [
+        [
+          {
+            "op": "regex",
+            "pattern": "^(https://www\\.aniwatch\\.top/__video_proxy__\\?[^\\s]+)$"
+          },
+          {
+            "op": "query",
+            "name": "url",
+            "input": "{url:raw}"
+          },
+          {
+            "op": "regex",
+            "pattern": "^(https://backend\\.aniwatch\\.top/[^\\s]+)$"
+          }
+        ],
+        [
+          {
+            "op": "regex",
+            "pattern": "^(https?://(?!(?:save\\.15cq\\.fun(?::[0-9]+)?/aniwatch\\.mp4|www\\.aniwatch\\.top/__video_proxy__)(?:[?#]|$))[^\\s]+)$",
+            "ignoreCase": true
+          }
+        ]
+      ]
     }
-  ]
+  ],
+  "nativeWebviewUserAgent": true
 }
