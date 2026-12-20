@@ -132,6 +132,11 @@
         [
           {
             "op": "videoUrl"
+          },
+          {
+            "op": "regex",
+            "pattern": "^(https?://\\S+\\.(?:m3u8|mp4|flv|mkv)(?:[?#]\\S*)?)$",
+            "ignoreCase": true
           }
         ],
         [

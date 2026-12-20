@@ -118,6 +118,12 @@
     {
       "op": "json",
       "path": "url"
+    },
+    {
+      "op": "setMediaHeaders",
+      "remove": [
+        "Referer"
+      ]
     }
   ]
 }

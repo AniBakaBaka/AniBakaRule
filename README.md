@@ -2,7 +2,7 @@
 
 AniBaka 动漫源规则仓库，订阅索引见 [`index.json`](index.json)。
 
-## 规则列表（33）
+## 规则列表（31）
 
 | 规则 | 标签 | 配置 |
 | --- | --- | --- |
@@ -26,16 +26,14 @@ AniBaka 动漫源规则仓库，订阅索引见 [`index.json`](index.json)。
 | [AGE动漫](https://www.agedm.io/) | 少广告、高清 | [`age.json`](age.json) |
 | [西瓜卡通](https://cn.xgcartoon.com/) | 无广告、高清 | [`xigua.json`](xigua.json) |
 | [MuteFun动漫 (2kdm)](https://www.mutedm.com/) | 无广告、高清、搜索需验证 | [`2kdm.json`](2kdm.json) |
-| [咕咕番](https://gugu.fan/) | 少广告、高清、播放需登录 | [`gugu.json`](gugu.json) |
-| [花子动漫](https://www.huazidm.com/) | WebView、API 搜索 | [`huazidm.json`](huazidm.json) |
+| [花子动漫](https://www.huazidm.com/) | WebView、API 搜索、搜索需验证 | [`huazidm.json`](huazidm.json) |
 | [動漫花園](https://share.dmhy.org/) | 无广告、高清 | [`dmhy.json`](dmhy.json) |
 | [蜜柑计划](https://mikanani.me/) | 无广告、高清 | [`mikan.json`](mikan.json) |
 | [DM84](https://dmbus.cc/) | 少广告、高清 | [`dm84.json`](dm84.json) |
-| [番薯动漫](https://www.fsdm02.com/) | WebView、API 搜索 | [`fsdm02.json`](fsdm02.json) |
+| [番薯动漫](https://www.fsdm03.com/) | WebView、搜索需验证 | [`fsdm02.json`](fsdm02.json) |
 | [Mgnacg 橘子动漫](https://www.mgnacg.com/) | 少广告、高清 | [`mgnacg.json`](mgnacg.json) |
 | [Moonci](https://www.moonci.com/) | 无广告、高清、部分线路失效 | [`moonci.json`](moonci.json) |
 | [嘶哩嘶哩](https://www.silisilifun.com/) | 动漫 | [`silisili.json`](silisili.json) |
 | [E站弹幕网](https://www.ezdmw.org/) | 少广告、高清、维护中 | [`ezdmw.json`](ezdmw.json) |
-| [打驴动漫 (dalvdm)](https://www.sbdl.cc/) | 高清 | [`dalvdm.json`](dalvdm.json) |
-| [青空次元 (Sorani)](https://www.sorani.net/) | 高清、播放需登录 | [`sorani.json`](sorani.json) |
 | [星之海动漫](https://xzhacg.com/) | WebView | [`xzhacg.json`](xzhacg.json) |
+| [月見乃依](https://bangumi.nl/) | 高清 | [`bangumi_nl.json`](bangumi_nl.json) |

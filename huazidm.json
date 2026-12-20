@@ -4,48 +4,111 @@
   "name": "花子动漫",
   "baseUrl": "https://www.huazidm.com",
   "iconUrl": "https://www.huazidm.com/huazi.png",
-  "description": "通过花子动漫目录 API 按片名或别名搜索，并由站方接口提供分集和播放地址。",
+  "description": "通过花子动漫 ",
   "useWebview": true,
+  "nativeWebviewUserAgent": true,
   "headers": {
     "Referer": "https://www.huazidm.com/"
   },
   "search": [
     {
-      "op": "fetch",
-      "url": "/api/videos?q={keyword}&page=1&pageSize=24"
-    },
-    {
-      "op": "jsonSeries",
-      "listPath": "list",
-      "idKey": "vodId",
-      "nameKey": "vodName",
-      "imageKey": "vodPic",
-      "descKey": "vodBlurb",
-      "detailUrlTemplate": "/#/anime/{id}"
+      "op": "first",
+      "branches": [
+        [
+          {
+            "op": "fetch",
+            "url": "/api/catalog/query?q={keyword}&page=1&pageSize=24"
+          },
+          {
+            "op": "jsonSeries",
+            "listPath": "list",
+            "idKey": "vodId",
+            "nameKey": "vodName",
+            "imageKey": "vodPic",
+            "descKey": "vodBlurb",
+            "detailUrlTemplate": "/anime/{id}"
+          }
+        ],
+        [
+          {
+            "op": "sniff",
+            "goal": "html",
+            "url": "/search?q={keyword}",
+            "readyContains": [
+              "hz-poster-card",
+              "slide-captcha-title",
+              "没有找到相关内容"
+            ],
+            "timeoutMs": 15000
+          },
+          {
+            "op": "searchList",
+            "selectors": [
+              ".hz-poster-grid a[href^=\"/anime/\"]"
+            ],
+            "titleSelector": "[title]",
+            "titleAttr": "title",
+            "imageSelector": "img",
+            "verificationSelector": "#slide-captcha-title"
+          }
+        ]
+      ]
     }
   ],
   "detail": [
     {
       "op": "regex",
-      "pattern": "/anime/(\\d+)$"
+      "pattern": "/anime/(\\d+)(?:[?#].*)?$"
     },
     {
-      "op": "fetch",
-      "url": "/api/videos/{url}"
+      "op": "setVar",
+      "name": "vodId",
+      "value": "{url:raw}"
     },
     {
-      "op": "replace",
-      "regex": true,
-      "pattern": "\"sourceCode\"\\s*:",
-      "replacement": "\"id\":"
-    },
-    {
-      "op": "jsonEpisodes",
-      "sourcesPath": "data.playSources",
-      "sourceNameKey": "sourceName",
-      "episodesKey": "episodes",
-      "episodeNameKey": "name",
-      "episodeIdTemplate": "{seriesId:raw}?from={source_id}&ep={index}"
+      "op": "first",
+      "branches": [
+        [
+          {
+            "op": "fetch",
+            "url": "/api/catalog/item/{vodId:raw}"
+          },
+          {
+            "op": "replace",
+            "regex": true,
+            "pattern": "\"sourceCode\"\\s*:",
+            "replacement": "\"id\":"
+          },
+          {
+            "op": "jsonEpisodes",
+            "sourcesPath": "data.playSources",
+            "sourceNameKey": "sourceName",
+            "episodesKey": "episodes",
+            "episodeNameKey": "name",
+            "episodeIdTemplate": "/anime/{vodId:raw}?from={source_id}&ep={index}"
+          }
+        ],
+        [
+          {
+            "op": "fetch",
+            "url": "/api/videos/{vodId:raw}"
+          },
+          {
+            "op": "replace",
+            "regex": true,
+            "pattern": "\"sourceCode\"\\s*:",
+            "replacement": "\"id\":"
+          },
+          {
+            "op": "jsonEpisodes",
+            "sourcesPath": "data.playSources",
+            "sourceNameKey": "sourceName",
+            "episodesKey": "episodes",
+            "episodeNameKey": "name",
+            "episodeIdTemplate": "/anime/{vodId:raw}?from={source_id}&ep={index}"
+          }
+        ]
+      ]
     }
   ],
   "play": [
@@ -84,38 +147,23 @@
             "pattern": "/anime/([0-9]+)[?]"
           },
           {
-            "op": "fetch",
-            "url": "/api/videos/{url}"
-          },
-          {
-            "op": "regex",
-            "pattern": "\"sourceCode\"\\s*:\\s*\"{line:raw}\"[^{}]*?\"episodes\"\\s*:\\s*\\[([\\s\\S]*?)\\]\\s*\\}"
-          },
-          {
-            "op": "template",
-            "value": "[null,{url:raw}]"
-          },
-          {
-            "op": "json",
-            "path": ""
-          },
-          {
-            "op": "pick",
-            "index": "{episodeNumber}"
-          },
-          {
-            "op": "json",
-            "path": "url"
+            "op": "setVar",
+            "name": "vodId",
+            "value": "{url:raw}"
           },
           {
             "op": "fetch",
-            "url": "/api/play/resolve",
+            "url": "/api/stream/open",
             "method": "POST",
             "contentType": "application/json",
-            "body": {
-              "url": "{url:raw}",
-              "sourceCode": "{line:raw}"
-            }
+            "headers": {
+              "Origin": "https://www.huazidm.com"
+            },
+            "body": "{\"vodId\":{vodId:raw},\"sourceCode\":\"{line:raw}\",\"ep\":{episodeNumber:raw}}"
+          },
+          {
+            "op": "setMediaHeaders",
+            "jsonPath": "headers"
           },
           {
             "op": "json",

@@ -1,0 +1,69 @@
+{
+  "format": "anx-rule/2",
+  "id": "bangumi_nl",
+  "name": "月見乃依",
+  "baseUrl": "https://bangumi.nl",
+  "iconUrl": "https://bangumi.nl/favicon.png",
+  "description": "通过月見乃依搜索番剧、查看分集并播放。播放需要支持 hlsManifest 的 AniBaka 客户端。",
+  "headers": {
+    "Referer": "https://bangumi.nl/"
+  },
+  "search": [
+    {
+      "op": "fetch",
+      "url": "https://api.bangumi.nl/animes/search?keyword={keyword}&page=1",
+      "headers": {
+        "X-Bangumi-App": "client"
+      }
+    },
+    {
+      "op": "jsonSeries",
+      "listPath": "data.list",
+      "idKey": "id",
+      "nameKey": "title_cn|title_jp",
+      "imageKey": "cover_url",
+      "descKey": "summary",
+      "detailUrlTemplate": "https://api.bangumi.nl/series/by-anime/{id}"
+    }
+  ],
+  "detail": [
+    {
+      "op": "replace",
+      "pattern": "^(?:https?://bangumi\\.nl)?/api/series/by-anime/",
+      "regex": true,
+      "replacement": "https://api.bangumi.nl/series/by-anime/"
+    },
+    {
+      "op": "fetch",
+      "headers": {
+        "X-Bangumi-App": "client"
+      }
+    },
+    {
+      "op": "jsonEpisodes",
+      "episodesPath": "data",
+      "episodeNameKey": "name_cn",
+      "episodeNameTemplate": "第 {index} 话",
+      "sourceName": "月見乃依",
+      "episodeWhere": {
+        "status": 1
+      }
+    }
+  ],
+  "play": [
+    {
+      "op": "fetch",
+      "url": "https://api.bangumi.nl/serve/miku-nl",
+      "method": "POST",
+      "headers": {
+        "X-Bangumi-App": "client"
+      },
+      "contentType": "application/json",
+      "body": "{\"seriesId\":\"{episodeId}\",\"source\":0}"
+    },
+    {
+      "op": "hlsManifest",
+      "stripHlsTsPrefix": true
+    }
+  ]
+}

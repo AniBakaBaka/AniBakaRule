@@ -4,46 +4,137 @@
   "name": "星之海动漫",
   "baseUrl": "https://xzhacg.com",
   "iconUrl": "https://xzhacg.com/usr/themes/QMHY/assets/images/favicon.png",
-  "description": "搜索星之海动漫，按站点线路选集并通过 WebView 加载播放器。",
+  "description": "搜索星之海动漫",
   "useWebview": true,
+  "nativeWebviewUserAgent": true,
   "search": [
     {
-      "op": "fetch",
-      "url": "/search/{keyword}/"
-    },
-    {
-      "op": "searchList",
-      "selectors": ["a.video-post[href*='/anime/']"],
-      "titleSelector": ".video-post-content h3",
-      "imageSelector": ".media-content",
-      "imageAttr": "data-xurl"
+      "op": "first",
+      "branches": [
+        [
+          {
+            "op": "fetch",
+            "url": "/search/{keyword}/"
+          },
+          {
+            "op": "searchList",
+            "selectors": [
+              "a.video-post[href*='/anime/']"
+            ],
+            "titleSelector": ".video-post-content h3",
+            "imageSelector": ".media-content",
+            "imageAttr": "data-xurl"
+          }
+        ],
+        [
+          {
+            "op": "sniff",
+            "goal": "html",
+            "url": "/search/{keyword}/",
+            "readyContains": [
+              "video-post",
+              "/anime/"
+            ],
+            "rejectContains": [
+              "just a moment",
+              "Sorry, you have been blocked"
+            ],
+            "timeoutMs": 30000,
+            "settleMs": 0
+          },
+          {
+            "op": "searchList",
+            "selectors": [
+              "a.video-post[href*='/anime/']"
+            ],
+            "titleSelector": ".video-post-content h3",
+            "imageSelector": ".media-content",
+            "imageAttr": "data-xurl"
+          }
+        ]
+      ]
     }
   ],
   "detail": [
     {
-      "op": "follow"
-    },
-    {
-      "op": "setVar",
-      "name": "detailHtml",
-      "value": "{url:raw}"
-    },
-    {
-      "op": "select",
-      "css": "#ze-source-switcher button[data-ep='0']",
-      "attr": "html"
-    },
-    {
-      "op": "replace",
-      "input": "{detailHtml:raw}",
-      "regex": true,
-      "pattern": "<button\\b[^>]*\\bdata-ep=\"0\"[^>]*>[\\s\\S]*?</button>",
-      "replacement": "<a href=\"{seriesId:raw}\">{url:raw}</a>"
-    },
-    {
-      "op": "episodes",
-      "listSelectors": ["#ze-source-switcher .episode-grid"],
-      "tabSelectors": ["#ze-source-tab [data-rawname]", "#ze-nowbar-src"]
+      "op": "first",
+      "branches": [
+        [
+          {
+            "op": "follow"
+          },
+          {
+            "op": "setVar",
+            "name": "detailHtml",
+            "value": "{url:raw}"
+          },
+          {
+            "op": "select",
+            "css": "#ze-source-switcher button[data-ep='0']",
+            "attr": "html"
+          },
+          {
+            "op": "replace",
+            "input": "{detailHtml:raw}",
+            "regex": true,
+            "pattern": "<button\\b[^>]*\\bdata-ep=\"0\"[^>]*>[\\s\\S]*?</button>",
+            "replacement": "<a href=\"{seriesId:raw}\">{url:raw}</a>"
+          },
+          {
+            "op": "episodes",
+            "listSelectors": [
+              "#ze-source-switcher .episode-grid"
+            ],
+            "tabSelectors": [
+              "#ze-source-tab [data-rawname]",
+              "#ze-nowbar-src"
+            ]
+          }
+        ],
+        [
+          {
+            "op": "sniff",
+            "goal": "html",
+            "url": "{seriesId:raw}",
+            "readyContains": [
+              "ze-source-switcher"
+            ],
+            "rejectContains": [
+              "just a moment",
+              "Sorry, you have been blocked"
+            ],
+            "timeoutMs": 30000,
+            "settleMs": 0
+          },
+          {
+            "op": "setVar",
+            "name": "detailHtml",
+            "value": "{url:raw}"
+          },
+          {
+            "op": "select",
+            "css": "#ze-source-switcher button[data-ep='0']",
+            "attr": "html"
+          },
+          {
+            "op": "replace",
+            "input": "{detailHtml:raw}",
+            "regex": true,
+            "pattern": "<button\\b[^>]*\\bdata-ep=\"0\"[^>]*>[\\s\\S]*?</button>",
+            "replacement": "<a href=\"{seriesId:raw}\">{url:raw}</a>"
+          },
+          {
+            "op": "episodes",
+            "listSelectors": [
+              "#ze-source-switcher .episode-grid"
+            ],
+            "tabSelectors": [
+              "#ze-source-tab [data-rawname]",
+              "#ze-nowbar-src"
+            ]
+          }
+        ]
+      ]
     }
   ],
   "play": [

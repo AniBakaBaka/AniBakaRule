@@ -2,22 +2,44 @@
   "format": "anx-rule/2",
   "id": "fsdm02",
   "name": "番薯动漫",
-  "baseUrl": "https://www.fsdm02.com",
+  "baseUrl": "https://www.fsdm03.com",
   "iconUrl": "https://p0.ssl.qhimg.com/t016852bd7df93fb9de.png",
-  "description": "通过番薯动漫搜索建议 API 查询，分集和播放使用站方详情页和播放器。",
+  "description": "通过番薯动漫站内搜索查询番剧，遇到安全验证时完成验证后重试；播放优先解密站方播放器直链，WebView 作为后备。",
+  "headers": {
+    "Referer": "https://www.fsdm03.com/"
+  },
   "useWebview": true,
+  "nativeWebviewUserAgent": true,
   "search": [
     {
-      "op": "fetch",
-      "url": "/index.php/ajax/suggest?mid=1&wd={keyword}&limit=20"
+      "op": "first",
+      "branches": [
+        [
+          {
+            "op": "sniff",
+            "goal": "html",
+            "url": "/vodsearch/-------------.html?wd={keyword}",
+            "timeoutMs": 12000
+          }
+        ],
+        [
+          {
+            "op": "fetch",
+            "url": "/vodsearch/-------------.html?wd={keyword}"
+          }
+        ]
+      ]
     },
     {
-      "op": "jsonSeries",
-      "listPath": "list",
-      "idKey": "id",
-      "nameKey": "name",
-      "imageKey": "pic",
-      "urlKey": "detail_link"
+      "op": "searchList",
+      "selectors": [
+        ".module-card-item"
+      ],
+      "linkSelector": "a[href^=\"/voddetail/\"]",
+      "titleSelector": ".module-card-item-title",
+      "imageSelector": "img",
+      "imageAttr": "data-original",
+      "verificationSelector": ".verify_submit, head > script[src^=\"/_guard/html.js\"]:only-child"
     }
   ],
   "detail": [
@@ -75,6 +97,54 @@
         ],
         [
           {
+            "op": "follow"
+          },
+          {
+            "op": "playerAaaa",
+            "var": "player_aaaa",
+            "key": "url"
+          },
+          {
+            "op": "setVar",
+            "name": "playToken",
+            "value": "{url:raw}"
+          },
+          {
+            "op": "first",
+            "branches": [
+              [
+                {
+                  "op": "regex",
+                  "pattern": "^(https?://\\S+\\.(?:m3u8|mp4|flv|mkv)(?:[?#]\\S*)?)$",
+                  "ignoreCase": true,
+                  "filterHlsAds": true
+                }
+              ],
+              [
+                {
+                  "op": "template",
+                  "value": "https://ym.xn--yvs369f.icu/?url={playToken}"
+                },
+                {
+                  "op": "fetch",
+                  "headers": {
+                    "Referer": "https://www.fsdm03.com/"
+                  }
+                },
+                {
+                  "op": "playerDecrypt",
+                  "salt": "3G7Fh9Dp6R2QsE8w"
+                },
+                {
+                  "op": "regex",
+                  "pattern": "^(https?://\\S+)$"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          {
             "op": "sniff",
             "url": "{episodeId:raw}",
             "goal": "video",
@@ -82,6 +152,12 @@
             "timeoutMs": 25000
           }
         ]
+      ]
+    },
+    {
+      "op": "setMediaHeaders",
+      "remove": [
+        "Referer"
       ]
     }
   ]

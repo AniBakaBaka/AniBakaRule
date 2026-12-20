@@ -2,7 +2,7 @@
   "format": "anx-rulehub/2",
   "title": "AniBaka 规则库",
   "intro": "提供各动漫站点的搜索、详情、播放解析规则，支持在 App 内一键安装。",
-  "synced": "2026-12-06T12:02:56.437Z",
+  "synced": "2026-12-19T01:25:08.671Z",
   "entries": [
     {
       "key": "7sefun",
@@ -25,7 +25,7 @@
       "key": "cyfz",
       "title": "次元方舟",
       "by": "anibaka",
-      "rev": 10,
+      "rev": 11,
       "intro": "次元方舟动漫源，支持番剧搜索、多线路选集和播放。",
       "site": "https://www.cyfz.org/",
       "badge": "https://hec-community-online.cdn.bcebos.com/COMMENT/98d18b1002eb5dd3dd1faf88162b7045/1781019621344.png",
@@ -36,7 +36,7 @@
       ],
       "ref": "cyfz.json",
       "engine": "anx-rule/2",
-      "contentHash": "dc1e7b1ec830affb057ea0a7554ce29a4d51d32421d09a3ffa8f2ccdf288381a"
+      "contentHash": "183eaf17b138042dfb7586ace753579157722fb4696b051dc825603c474d7dc8"
     },
     {
       "key": "5dm",
@@ -78,7 +78,7 @@
       "key": "lm6",
       "title": "路漫漫动漫",
       "by": "anibaka",
-      "rev": 6,
+      "rev": 7,
       "intro": "路漫漫在线动漫提供日本动漫、国产动漫、动画电影等免费在线观看。",
       "site": "https://m.lm6.net/",
       "badge": "https://m.lm6.net/template/jable/statics/icon/favicon-32x32.png",
@@ -90,7 +90,7 @@
       ],
       "ref": "lm6.json",
       "engine": "anx-rule/2",
-      "contentHash": "f0c453a1040bfa3fe206846152ce17c6d373abd099046d0b864891bf41fc67fe"
+      "contentHash": "d5b1ab5fad781bbc9634ff34bf2406ffb8ea09d8fb5b532cb852d34eb8b8fbdb"
     },
     {
       "key": "aniwatch",
@@ -112,7 +112,7 @@
       "key": "akianime",
       "title": "AkiAnime",
       "by": "anibaka",
-      "rev": 8,
+      "rev": 11,
       "intro": "萌番 AkiAnime 动漫源，源网址 https://www.akianime.com/",
       "site": "https://www.akianime.com/",
       "badge": "https://www.akianime.com/template/dsn2/static/img/ico.png",
@@ -123,7 +123,7 @@
       ],
       "ref": "akianime.json",
       "engine": "anx-rule/2",
-      "contentHash": "2ed66fbb2dee41d4831142d9b5f220cd3a006856fac32039d29ec2f22ba07851"
+      "contentHash": "1784585991ec11939fccb2ab07fcd280fe2a6a6ce13d4d9bc2a95ed0fc9571e6"
     },
     {
       "key": "animoe",
@@ -336,8 +336,8 @@
       "key": "2kdm",
       "title": "MuteFun动漫 (2kdm)",
       "by": "auto-generator",
-      "rev": 8,
-      "intro": "MuteFun动漫网站-无声乐趣，提供日漫、美漫、特摄、日剧等高清在线观看。",
+      "rev": 9,
+      "intro": "MuteFun动漫网站-无声乐趣，提供日漫、美漫、特摄、日剧等高清在线观看。搜索遇到安全验证时，完成验证后重试。",
       "site": "https://www.mutedm.com/",
       "badge": "https://image1.ljcdn.com/materials/cmsapi/1a5b58f50c23e5475dc6a8bb827035e2.png",
       "labels": [
@@ -348,42 +348,25 @@
       ],
       "ref": "2kdm.json",
       "engine": "anx-rule/2",
-      "contentHash": "9652adc0b45a0d4391fd9b2439c8fc484e656065182b78ab137a861ac0e1e097"
-    },
-    {
-      "key": "gugu",
-      "title": "咕咕番",
-      "by": "anibaka",
-      "rev": 5,
-      "intro": "咕咕番动漫源，支持番剧搜索和完整分集目录。站内播放器需要登录。",
-      "site": "https://gugu.fan/",
-      "badge": "https://gugu.fan/favicon.svg",
-      "labels": [
-        "anime",
-        "少广告",
-        "高清",
-        "播放需登录"
-      ],
-      "ref": "gugu.json",
-      "engine": "anx-rule/2",
-      "contentHash": "5d2ffbfce9a1d894ea36f89a7f2559a1a673c6272362debb47617d9f5aa3f2bd"
+      "contentHash": "4bc302851c045cb5492413235c0fb15028b189534dbbb10fd1f5f7202ea650cd"
     },
     {
       "key": "huazidm",
       "title": "花子动漫",
       "by": "anibaka",
-      "rev": 4,
-      "intro": "通过花子动漫目录 API 按片名或别名搜索，并由站方接口提供分集和播放地址。",
+      "rev": 5,
+      "intro": "通过花子动漫 v2 API 搜索、选集与解析播放地址；搜索遇到站点滑块验证时通过页面完成验证后重试。",
       "site": "https://www.huazidm.com/",
       "badge": "https://www.huazidm.com/huazi.png",
       "labels": [
         "anime",
         "WebView",
-        "API 搜索"
+        "API 搜索",
+        "搜索需验证"
       ],
       "ref": "huazidm.json",
       "engine": "anx-rule/2",
-      "contentHash": "b79e4d34262ba7949c3abd6e1537c918969b279d05e77c5cb1e683a462b8cf0a"
+      "contentHash": "ac383c847f3385343833a6ecca63c343665147334135980dbc39071494dbadc6"
     },
     {
       "key": "dmhy",
@@ -423,7 +406,7 @@
       "key": "dm84",
       "title": "DM84",
       "by": "anibaka",
-      "rev": 3,
+      "rev": 4,
       "intro": "DM84 动漫视频源。",
       "site": "https://dmbus.cc/",
       "badge": "https://dmbus.cc/favicon.ico",
@@ -434,30 +417,30 @@
       ],
       "ref": "dm84.json",
       "engine": "anx-rule/2",
-      "contentHash": "b147d1f761e209ce614b1d5d6b72a5d2ffc54b73343f63ab9cf49e4457738182"
+      "contentHash": "db42d43d5507676ffa51caf18c46591ca42fb3b97b7891f9ddf7e384f533e69a"
     },
     {
       "key": "fsdm02",
       "title": "番薯动漫",
       "by": "anibaka",
-      "rev": 6,
-      "intro": "通过番薯动漫搜索建议 API 查询，分集和播放使用站方详情页和播放器。",
-      "site": "https://www.fsdm02.com/",
+      "rev": 7,
+      "intro": "通过番薯动漫站内搜索查询番剧，遇到安全验证时完成验证后重试；播放优先解密站方播放器直链，WebView 作为后备。",
+      "site": "https://www.fsdm03.com/",
       "badge": "https://p0.ssl.qhimg.com/t016852bd7df93fb9de.png",
       "labels": [
         "anime",
         "WebView",
-        "API 搜索"
+        "搜索需验证"
       ],
       "ref": "fsdm02.json",
       "engine": "anx-rule/2",
-      "contentHash": "5bcb628e92938009495dd43b93551f2b55902a00797765237a476d25e56a4c7b"
+      "contentHash": "042884e0221fb3e25f5be3b35b80090efa3e5b34e44489af15fac26f16c382ca"
     },
     {
       "key": "mgnacg",
       "title": "Mgnacg 橘子动漫",
       "by": "anibaka",
-      "rev": 2,
+      "rev": 3,
       "intro": "Mgnacg 橘子动漫视频源",
       "site": "https://www.mgnacg.com/",
       "badge": "https://r2img.nanoacg.com/favicon.png",
@@ -468,7 +451,7 @@
       ],
       "ref": "mgnacg.json",
       "engine": "anx-rule/2",
-      "contentHash": "399623359ff00229aa443a0ef129b7c71f9ca6637ef0ded32db009ca877da81c"
+      "contentHash": "fd5671bc57322a2c19b93ebf90c528f1e4136677683fd72de736242b8be1896e"
     },
     {
       "key": "moonci",
@@ -522,44 +505,11 @@
       "contentHash": "575c71143ea26d806f6d0fe25a501509e2f4b3e3a0fc578e515f956242ed1a97"
     },
     {
-      "key": "dalvdm",
-      "title": "打驴动漫 (dalvdm)",
-      "by": "anibaka",
-      "rev": 9,
-      "intro": "打驴动漫，支持新版站点的番剧搜索、多线路分集和播放解析。",
-      "site": "https://www.sbdl.cc/",
-      "badge": "https://xffkws.iflytek.com/group1/M00/B2/45/rB_aXmf1F1-AfbABAACZDIxclBE816.png",
-      "labels": [
-        "anime",
-        "高清"
-      ],
-      "ref": "dalvdm.json",
-      "engine": "anx-rule/2",
-      "contentHash": "b3c83fb65287fc77eda9d35d5c0cc57a72299a8f1aee13a4810ddb5bac8794a6"
-    },
-    {
-      "key": "sorani",
-      "title": "青空次元 (Sorani)",
-      "by": "anibaka",
-      "rev": 1,
-      "intro": "青空次元 (Sorani)，支持番剧搜索、分集列表和公开播放接口。",
-      "site": "https://www.sorani.net/",
-      "badge": "https://www.sorani.net/favicon.ico",
-      "labels": [
-        "anime",
-        "高清",
-        "播放需登录"
-      ],
-      "ref": "sorani.json",
-      "engine": "anx-rule/2",
-      "contentHash": "0e12842c7e7e47105acd632b67c0cea2e94e243e2c5388349f12c8a632b5b17c"
-    },
-    {
       "key": "xzhacg",
       "title": "星之海动漫",
       "by": "anibaka",
-      "rev": 1,
-      "intro": "搜索星之海动漫，按站点线路选集并通过 WebView 加载播放器。",
+      "rev": 2,
+      "intro": "搜索星之海动漫，按站点线路选集并通过 WebView 加载播放器。搜索或详情遇到站点验证时使用 WebView。",
       "site": "https://xzhacg.com/",
       "badge": "https://xzhacg.com/usr/themes/QMHY/assets/images/favicon.png",
       "labels": [
@@ -568,7 +518,23 @@
       ],
       "ref": "xzhacg.json",
       "engine": "anx-rule/2",
-      "contentHash": "32446ae81679e5697b6258c119ee587b0cc5527ec7c5d0b219a7f1b4bf97a850"
+      "contentHash": "c3a470b13a3d81a289c2cae59480d56606e48d3eaab536c3ebd966462d674419"
+    },
+    {
+      "key": "bangumi_nl",
+      "title": "月見乃依",
+      "by": "anibaka",
+      "rev": 2,
+      "labels": [
+        "anime",
+        "高清"
+      ],
+      "ref": "bangumi_nl.json",
+      "engine": "anx-rule/2",
+      "site": "https://bangumi.nl/",
+      "badge": "https://bangumi.nl/favicon.png",
+      "intro": "通过月見乃依搜索番剧、查看分集并播放。播放需要支持 hlsManifest 的 AniBaka 客户端。",
+      "contentHash": "05c57e2ef47d9478e5fe3bb268e054e48d3bc7bdcc5d8dd08605649084321d2f"
     }
   ]
 }

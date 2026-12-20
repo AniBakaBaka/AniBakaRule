@@ -4,17 +4,40 @@
   "name": "MuteFun动漫 (2kdm)",
   "baseUrl": "https://www.mutedm.com",
   "iconUrl": "https://image1.ljcdn.com/materials/cmsapi/1a5b58f50c23e5475dc6a8bb827035e2.png",
-  "description": "MuteFun动漫网站-无声乐趣，提供日漫、美漫、特摄、日剧等高清在线观看。",
+  "description": "MuteFun动漫网站-无声乐趣。",
+  "headers": {
+    "Referer": "https://www.mutedm.com/"
+  },
+  "useWebview": true,
+  "nativeWebviewUserAgent": true,
   "search": [
     {
-      "op": "fetch",
-      "url": "/search?q={keyword}"
+      "op": "first",
+      "branches": [
+        [
+          {
+            "op": "sniff",
+            "goal": "html",
+            "url": "/search?q={keyword}",
+            "timeoutMs": 12000
+          }
+        ],
+        [
+          {
+            "op": "fetch",
+            "url": "/search?q={keyword}"
+          }
+        ]
+      ]
     },
     {
       "op": "searchList",
-      "selectors": [".search-results-section a.video-card"],
+      "selectors": [
+        ".search-results-section a.video-card"
+      ],
       "titleSelector": ".video-card-title",
-      "imageSelector": "img.poster-image"
+      "imageSelector": "img.poster-image",
+      "verificationSelector": "form[data-captcha-gate-form]"
     }
   ],
   "detail": [
@@ -66,12 +89,45 @@
       "path": ""
     },
     {
-      "op": "fetch",
-      "url": "/api/playback/resolve?player_from={playerFrom}&url={url}"
+      "op": "setVar",
+      "name": "rawSource",
+      "value": "{url:raw}"
     },
     {
-      "op": "json",
-      "path": "data.url"
+      "op": "first",
+      "branches": [
+        [
+          {
+            "op": "fetch",
+            "url": "/api/playback/resolve?player_from={playerFrom}&url={rawSource}"
+          },
+          {
+            "op": "json",
+            "path": "data.url"
+          },
+          {
+            "op": "regex",
+            "pattern": "^(https?://\\S+)$"
+          }
+        ],
+        [
+          {
+            "op": "template",
+            "value": "{rawSource:raw}"
+          },
+          {
+            "op": "regex",
+            "pattern": "^(https?://\\S+\\.(?:m3u8|mp4|flv|mkv)(?:[?#]\\S*)?)$",
+            "ignoreCase": true
+          }
+        ]
+      ]
+    },
+    {
+      "op": "setMediaHeaders",
+      "remove": [
+        "Referer"
+      ]
     }
   ]
 }
