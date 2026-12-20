@@ -2,7 +2,7 @@
   "format": "anx-rulehub/2",
   "title": "AniBaka 规则库",
   "intro": "提供各动漫站点的搜索、详情、播放解析规则，支持在 App 内一键安装。",
-  "synced": "2026-12-19T01:25:08.671Z",
+  "synced": "2026-12-20T07:41:26.838Z",
   "entries": [
     {
       "key": "7sefun",
@@ -336,8 +336,8 @@
       "key": "2kdm",
       "title": "MuteFun动漫 (2kdm)",
       "by": "auto-generator",
-      "rev": 9,
-      "intro": "MuteFun动漫网站-无声乐趣，提供日漫、美漫、特摄、日剧等高清在线观看。搜索遇到安全验证时，完成验证后重试。",
+      "rev": 10,
+      "intro": "MuteFun动漫网站-无声乐趣。",
       "site": "https://www.mutedm.com/",
       "badge": "https://image1.ljcdn.com/materials/cmsapi/1a5b58f50c23e5475dc6a8bb827035e2.png",
       "labels": [
@@ -348,14 +348,14 @@
       ],
       "ref": "2kdm.json",
       "engine": "anx-rule/2",
-      "contentHash": "4bc302851c045cb5492413235c0fb15028b189534dbbb10fd1f5f7202ea650cd"
+      "contentHash": "ddf8045da146ec7e92652b7293dd751f6d151de09c80cee14b31035cb090db87"
     },
     {
       "key": "huazidm",
       "title": "花子动漫",
       "by": "anibaka",
-      "rev": 5,
-      "intro": "通过花子动漫 v2 API 搜索、选集与解析播放地址；搜索遇到站点滑块验证时通过页面完成验证后重试。",
+      "rev": 6,
+      "intro": "通过花子动漫",
       "site": "https://www.huazidm.com/",
       "badge": "https://www.huazidm.com/huazi.png",
       "labels": [
@@ -366,7 +366,7 @@
       ],
       "ref": "huazidm.json",
       "engine": "anx-rule/2",
-      "contentHash": "ac383c847f3385343833a6ecca63c343665147334135980dbc39071494dbadc6"
+      "contentHash": "2622b074a8337cbf3b8139cd731ea1ca2fb667c265f88c0caff86cd5b79ea10d"
     },
     {
       "key": "dmhy",
@@ -508,8 +508,8 @@
       "key": "xzhacg",
       "title": "星之海动漫",
       "by": "anibaka",
-      "rev": 2,
-      "intro": "搜索星之海动漫，按站点线路选集并通过 WebView 加载播放器。搜索或详情遇到站点验证时使用 WebView。",
+      "rev": 3,
+      "intro": "搜索星之海动漫",
       "site": "https://xzhacg.com/",
       "badge": "https://xzhacg.com/usr/themes/QMHY/assets/images/favicon.png",
       "labels": [
@@ -518,7 +518,7 @@
       ],
       "ref": "xzhacg.json",
       "engine": "anx-rule/2",
-      "contentHash": "c3a470b13a3d81a289c2cae59480d56606e48d3eaab536c3ebd966462d674419"
+      "contentHash": "4d471655ac5d3e5f44182f24fd9a36bae7f5d93f43ea36e546fd257d290617a8"
     },
     {
       "key": "bangumi_nl",
