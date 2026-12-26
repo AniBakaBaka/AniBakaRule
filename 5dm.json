@@ -38,8 +38,7 @@
               "just a moment",
               "Sorry, you have been blocked"
             ],
-            "timeoutMs": 30000,
-            "settleMs": 0
+            "timeoutMs": 30000
           },
           {
             "op": "searchList",
@@ -75,6 +74,7 @@
             "op": "sniff",
             "goal": "html",
             "url": "{seriesId:raw}",
+            "readySelector": ".tm-multilink .episode-grid a[href]",
             "readyContains": [
               "class=\"tm-multilink\""
             ],
@@ -82,8 +82,7 @@
               "just a moment",
               "Sorry, you have been blocked"
             ],
-            "timeoutMs": 30000,
-            "settleMs": 0
+            "timeoutMs": 30000
           },
           {
             "op": "episodes",
@@ -128,8 +127,7 @@
               "just a moment",
               "Sorry, you have been blocked"
             ],
-            "timeoutMs": 30000,
-            "settleMs": 0
+            "timeoutMs": 30000
           },
           {
             "op": "select",

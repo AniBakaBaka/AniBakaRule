@@ -1,22 +1,16 @@
 import 'dart:convert';
 import 'dart:io';
-import 'package:baka/models/custom_source_config.dart';
 
+import 'package:baka/models/custom_source_config.dart';
 import 'package:baka/source/engine/pipeline_host.dart';
 import 'package:baka/source/engine/pipeline_interpreter.dart';
-import 'package:baka/source/engine/recipes.dart';
 import 'package:baka/source/engine/rule_validator.dart';
-import 'package:baka/source/html_parser.dart';
-import 'package:baka/source/hls/hls_manifest_decoder.dart';
-import 'package:baka/source/models/episode.dart';
-import 'package:baka/source/models/series.dart';
+import 'package:baka/source/hls/hls_playlist.dart';
 import 'package:baka/source/models/source.dart';
 import 'package:baka/source/models/source_rule.dart';
 import 'package:baka/source/runtime/request_scheduler.dart';
 import 'package:baka/source/runtime/source_operation.dart';
 import 'package:baka/source/video_url_extractor.dart';
-import 'package:html/parser.dart' show parse;
-import 'package:xpath_selector_html_parser/xpath_selector_html_parser.dart';
 
 class AuditHost implements PipelineHost {
   AuditHost(this.rule, this.dir, {this.direct = true});
@@ -27,24 +21,7 @@ class AuditHost implements PipelineHost {
   final browserTasks = <Map<String, dynamic>>[];
   int seq = 0;
   @override
-  String get baseUrl => rule.baseUrl;
-  @override
-  Map<String, String> get ruleHeaders => rule.headers;
-  @override
   bool get allowWebview => rule.useWebview;
-  @override
-  String toAbsolute(String url, String base) =>
-      VideoUrlExtractor.toAbsolute(url, base);
-  @override
-  String normalizeUrl(String url, String pageUrl) =>
-      VideoUrlExtractor.normalizeResolvedUrl(
-        url,
-        pageUrl,
-        preserveMagnet: true,
-      );
-  @override
-  bool isPlayable(String url) =>
-      url.startsWith('magnet:') || VideoUrlExtractor.isPlayable(url);
 
   Future<({int status, List<int> bytes, String headers, String url})> request(
     String url, {
@@ -58,8 +35,8 @@ class AuditHost implements PipelineHost {
     final number = ++seq;
     final path = '${dir.path}/$number';
     final merged = <String, String>{
-      if (!media) ...ruleHeaders,
-      if (referer != null) 'Referer': referer,
+      if (!media) ...rule.headers,
+      'Referer': ?referer,
       ...?headers,
     };
     final args = <String>[
@@ -89,7 +66,11 @@ class AuditHost implements PipelineHost {
     if (media) args.addAll(['--range', '0-65535']);
     if (body != null) {
       String payload;
-      if ((contentType == 'form' || (merged['Content-Type'] ?? '').contains('application/x-www-form-urlencoded')) && body is Map) {
+      if ((contentType == 'form' ||
+              (merged['Content-Type'] ?? '').contains(
+                'application/x-www-form-urlencoded',
+              )) &&
+          body is Map) {
         payload = body.entries
             .map(
               (e) =>
@@ -99,13 +80,15 @@ class AuditHost implements PipelineHost {
         merged['Content-Type'] = 'application/x-www-form-urlencoded';
       } else {
         payload = body is String ? body : jsonEncode(body);
-        merged['Content-Type'] = merged['Content-Type'] ?? contentType ?? 'application/json';
+        merged['Content-Type'] =
+            merged['Content-Type'] ?? contentType ?? 'application/json';
       }
       File('$path.input').writeAsStringSync(payload);
       args.addAll(['--data-binary', '@$path.input']);
     }
-    for (final entry in merged.entries)
+    for (final entry in merged.entries) {
       args.addAll(['-H', '${entry.key}: ${entry.value}']);
+    }
     args.add(Uri.parse(url).toString());
     final clock = Stopwatch()..start();
     final result = await Process.run('curl.exe', args);
@@ -143,7 +126,6 @@ class AuditHost implements PipelineHost {
     Object? body,
     String? referer,
     String? contentType,
-    SourceOperation? operation,
     RequestPriority priority = RequestPriority.search,
   }) async {
     SourceOperation.check();
@@ -162,123 +144,35 @@ class AuditHost implements PipelineHost {
   }
 
   @override
-  List<Series> parseSearchList(
-    String html, {
-    required List<String> selectors,
-    String? detailPattern,
-  }) => HtmlParser.parseSearchResults(
-    parse(html),
-    baseUrl: baseUrl,
-    selectors: selectors,
-    detailPattern: detailPattern,
-  );
-  @override
-  List<Source> parseEpisodes(
-    String html, {
-    required List<String> listSelectors,
-    List<String>? tabSelectors,
-  }) => HtmlParser.parseSources(
-    parse(html),
-    baseUrl: baseUrl,
-    listSelectors: listSelectors.isEmpty ? null : listSelectors,
-    tabSelectors: tabSelectors,
-  );
-  @override
-  List<Series> parseSearchListXPath(
-    String html, {
-    required String listXPath,
-    required String nameXPath,
-    required String linkXPath,
-  }) {
-    final results = <Series>[];
-    final root = parse(html).documentElement;
-    if (root == null) return results;
-    for (final node in root.queryXPath(listXPath).nodes) {
-      final link = linkXPath.isEmpty ? node : node.queryXPath(linkXPath).node;
-      final href = link?.attributes['href'] ?? '';
-      final name =
-          (nameXPath.isEmpty
-              ? node.node.text
-              : node.queryXPath(nameXPath).node?.text) ??
-          '';
-      if (href.isNotEmpty)
-        results.add(Series(toAbsolute(href, baseUrl), name.trim()));
-    }
-    return results;
-  }
-
-  @override
-  List<Source> parseEpisodesXPath(
-    String html, {
-    required String roadsXPath,
-    required String itemsXPath,
-  }) {
-    final results = <Source>[];
-    final root = parse(html).documentElement;
-    if (root == null) return results;
-    for (final road in root.queryXPath(roadsXPath).nodes) {
-      final episodes = <Episode>[];
-      for (final item in road.queryXPath(itemsXPath).nodes) {
-        final href = item.attributes['href'] ?? '';
-        if (href.isNotEmpty)
-          episodes.add(
-            Episode(
-              toAbsolute(href, baseUrl),
-              episodes.length,
-              item.node.text ?? '',
-            ),
-          );
-      }
-      if (episodes.isNotEmpty)
-        results.add(Source(episodes, '播放列表${results.length + 1}'));
-    }
-    return results;
-  }
-
-  @override
-  String extractVideoUrl(String content, String pageUrl) =>
-      VideoUrlExtractor.extractBest(
-        content,
-        pageUrl.isEmpty ? baseUrl : pageUrl,
-      );
-  @override
-  String? selectAttr(String html, String selector, String attr) {
-    final node = parse(html).querySelector(selector);
-    if (node == null) return null;
-    return attr == 'text' ? node.text.trim() : node.attributes[attr];
-  }
-
-  @override
-  List<String> selectAll(String html, String selector, String attr) =>
-      parse(html)
-          .querySelectorAll(selector)
-          .map(
-            (node) =>
-                attr == 'text' ? node.text.trim() : node.attributes[attr] ?? '',
-          )
-          .where((value) => value.isNotEmpty)
-          .toList();
-  @override
   Future<String> renderWithWebview(
     String url, {
+    String? readySelector,
     bool Function(String html)? isReady,
     Duration timeout = const Duration(seconds: 30),
-    Duration settleDelay = const Duration(seconds: 1),
+    Duration settleDelay = Duration.zero,
   }) async {
     browserTasks.add({'goal': 'html', 'url': url});
     return '';
   }
 
   @override
-  Future<String> sniffWithWebview(String url) async {
+  Future<String> sniffWithWebview(
+    String url, {
+    required Duration timeout,
+    String? stopWhenVisible,
+  }) async {
     browserTasks.add({'goal': 'video', 'url': url});
     return '';
   }
 
   Map<String, String> mediaHeaders(PipelinePlayResult media) {
-    final headers = <String, String>{...(media.mediaHeaders.isEmpty ? rule.headers : media.mediaHeaders)};
+    final headers = <String, String>{
+      ...(media.mediaHeaders.isEmpty ? rule.headers : media.mediaHeaders),
+    };
     headers.removeWhere((_, value) => value.isEmpty);
-    if (VideoUrlExtractor.isSignedCdnUrl(media.url)) headers.removeWhere((key, _) => key.toLowerCase() == 'referer');
+    if (VideoUrlExtractor.isSignedCdnUrl(media.url)) {
+      headers.removeWhere((key, _) => key.toLowerCase() == 'referer');
+    }
     final jar = File('${dir.path}/cookies.txt');
     if (jar.existsSync() &&
         (media.cookieNames.isNotEmpty || media.cookiePrefixes.isNotEmpty)) {
@@ -290,8 +184,9 @@ class AuditHost implements PipelineHost {
         if (fields.length != 7) continue;
         final name = fields[5];
         if (media.cookieNames.contains(name) ||
-            media.cookiePrefixes.any(name.startsWith))
+            media.cookiePrefixes.any(name.startsWith)) {
           cookies.add('$name=${fields[6]}');
+        }
       }
       if (cookies.isNotEmpty) headers['Cookie'] = cookies.join('; ');
     }
@@ -301,78 +196,91 @@ class AuditHost implements PipelineHost {
 
 Future<Map<String, dynamic>> verifyMedia(
   AuditHost host,
-  String url,
+  PipelinePlayResult media,
   Map<String, String> headers,
 ) async {
-  if (url == 'https://player.gugu3.com/milimili.mp4' || url == 'https://save.15cq.fun/aniwatch.mp4') return {'ok': false, 'kind': 'upstream_placeholder'};
-  if (url.startsWith('magnet:'))
+  final url = media.url;
+  if (url == 'https://player.gugu3.com/milimili.mp4' ||
+      url == 'https://save.15cq.fun/aniwatch.mp4') {
+    return {'ok': false, 'kind': 'upstream_placeholder'};
+  }
+  if (url.startsWith('magnet:')) {
     return {
       'kind': 'magnet',
       'ok': RegExp(
         r'xt=urn:btih:[a-fA-F0-9]{40}(?:&|$)|xt=urn:btih:[a-zA-Z2-7]{32}(?:&|$)',
       ).hasMatch(url),
     };
+  }
+  final decoder = host.rule.playSteps
+      .map((step) => step.params['hlsManifestDecode'])
+      .whereType<Map>()
+      .firstOrNull;
   var current = url;
+  var playlist = media.playlist;
   for (var depth = 0; depth < 4; depth++) {
-    final response = await host.request(current, headers: headers, media: true);
-    Map<String, dynamic>? decoder;
-    void inspect(List<PipelineStep> steps) {
-      for (final step in steps) {
-        final config = step.params['hlsManifestDecode'];
-        if (config is Map) decoder ??= config.cast<String, dynamic>();
-        for (final branch in step.branches) { inspect(branch); }
-      }
-    }
-    inspect(host.rule.play);
-    final text = (decoder == null || !current.contains('.m3u8') ? utf8.decode(response.bytes, allowMalformed: true) : HlsManifestDecoder.decode(response.bytes, decoder!)).trimLeft();
-    if (response.status != 200 && response.status != 206)
-      return {'ok': false, 'status': response.status, 'kind': 'http_failure'};
-    if (text.startsWith('#EXTM3U')) {
-      final lines = text.split(RegExp(r'\r?\n'));
-      final candidates = lines
-          .where((s) => s.trim().isNotEmpty && !s.startsWith('#'))
-          .toList();
-      if (candidates.isEmpty) return {'ok': false, 'kind': 'empty_hls'};
-      current = Uri.parse(
-        response.url,
-      ).resolve(candidates.first.trim()).toString();
-      if (text.contains('#EXT-X-STREAM-INF')) continue;
-      final segment = await host.request(
+    int? status;
+    if (playlist == null) {
+      final response = await host.request(
         current,
         headers: headers,
         media: true,
       );
-      final prefix = utf8
-          .decode(segment.bytes.take(128).toList(), allowMalformed: true)
-          .trimLeft();
-      final valid =
-          (segment.status == 200 || segment.status == 206) &&
-          segment.bytes.length >= 188 &&
-          !prefix.startsWith('<') &&
-          !prefix.startsWith('{');
-      return {
-        'ok': valid,
-        'kind': 'hls_segment',
-        'status': response.status,
-        'segmentStatus': segment.status,
-        'segmentBytes': segment.bytes.length,
-        'encrypted': text.contains('#EXT-X-KEY'),
-      };
+      if (response.status != 200 && response.status != 206) {
+        return {'ok': false, 'status': response.status, 'kind': 'http_failure'};
+      }
+      status = response.status;
+      final text = decoder != null && VideoUrlExtractor.isHlsUrl(current)
+          ? HlsPlaylist.decodeManifest(
+              response.bytes,
+              decoder.cast<String, dynamic>(),
+            )
+          : utf8.decode(response.bytes, allowMalformed: true);
+      if (!text.trimLeft().startsWith('#EXTM3U')) {
+        final mp4 =
+            response.bytes.length > 12 &&
+            ascii.decode(response.bytes.sublist(4, 8), allowInvalid: true) ==
+                'ftyp';
+        final ts = response.bytes.length >= 188 && response.bytes.first == 0x47;
+        return {
+          'ok': mp4 || ts,
+          'kind': mp4
+              ? 'mp4_range'
+              : ts
+              ? 'mpeg_ts'
+              : 'unrecognized_body',
+          'status': response.status,
+          'bytes': response.bytes.length,
+        };
+      }
+      playlist = HlsPlaylist.parse(text.trimLeft(), Uri.parse(response.url));
     }
-    final mp4 =
-        response.bytes.length > 12 &&
-        ascii.decode(response.bytes.sublist(4, 8), allowInvalid: true) ==
-            'ftyp';
-    final ts = response.bytes.length >= 188 && response.bytes.first == 0x47;
+    final first = playlist.lines
+        .map((line) => line.text.trim())
+        .where((s) => s.isNotEmpty && !s.startsWith('#'))
+        .firstOrNull;
+    if (first == null) return {'ok': false, 'kind': 'empty_hls'};
+    current = playlist.uri.resolve(first).toString();
+    if (playlist.isMaster) {
+      playlist = null;
+      continue;
+    }
+    final segment = await host.request(current, headers: headers, media: true);
+    final prefix = utf8
+        .decode(segment.bytes.take(128).toList(), allowMalformed: true)
+        .trimLeft();
+    final valid =
+        (segment.status == 200 || segment.status == 206) &&
+        segment.bytes.length >= 188 &&
+        !prefix.startsWith('<') &&
+        !prefix.startsWith('{');
     return {
-      'ok': mp4 || ts,
-      'kind': mp4
-          ? 'mp4_range'
-          : ts
-          ? 'mpeg_ts'
-          : 'unrecognized_body',
-      'status': response.status,
-      'bytes': response.bytes.length,
+      'ok': valid,
+      'kind': 'hls_segment',
+      'status': ?status,
+      'segmentStatus': segment.status,
+      'segmentBytes': segment.bytes.length,
+      'encrypted': playlist.body.contains('#EXT-X-KEY'),
     };
   }
   return {'ok': false, 'kind': 'hls_depth_limit'};
@@ -382,13 +290,13 @@ Future<Map<String, dynamic>> audit(
   File file,
   Map<String, String> options,
 ) async {
-  final rule = Recipes.expand(CustomSourceConfig.fromJson(
-      jsonDecode(file.readAsStringSync()) as Map<String, dynamic>,
-    ).rule);
+  final rule = CustomSourceConfig.fromJson(
+    jsonDecode(file.readAsStringSync()) as Map<String, dynamic>,
+  ).rule.expandRecipes();
   final dir = Directory('${options['out']}/${rule.id}')
     ..createSync(recursive: true);
   final host = AuditHost(rule, dir, direct: options['proxy'] != 'true');
-  final interpreter = PipelineInterpreter();
+  const interpreter = PipelineInterpreter();
   final result = <String, dynamic>{
     'id': rule.id,
     'baseUrl': rule.baseUrl,
@@ -411,7 +319,9 @@ Future<Map<String, dynamic>> audit(
 
   try {
     if (options['validate-only'] == 'true') {
-      result['status'] = (result['validationErrors'] as List).isEmpty ? 'validated' : 'validation_failed';
+      result['status'] = (result['validationErrors'] as List).isEmpty
+          ? 'validated'
+          : 'validation_failed';
       return result;
     }
     final suppliedEpisode = options['episode'];
@@ -476,22 +386,19 @@ Future<Map<String, dynamic>> audit(
         'play${plays.length}',
         () => interpreter.runPlayMedia(rule, host, episode.episodeId),
       );
+      final headers = host.mediaHeaders(media);
       final attempt = <String, dynamic>{
         'line': source.sourceName,
         'episode': episode.episodeId,
-        'url': media.url,
-        'headers': host.mediaHeaders(media),
+        'url': media.playlist?.uri.toString() ?? media.url,
+        'headers': headers,
       };
-      if (media.url.isEmpty) {
+      if (media.url.isEmpty && media.playlist == null) {
         attempt['status'] = host.browserTasks.length > browserBefore
             ? 'browser_required_play'
             : 'play_empty';
       } else {
-        attempt['media'] = await verifyMedia(
-          host,
-          media.url,
-          host.mediaHeaders(media),
-        );
+        attempt['media'] = await verifyMedia(host, media, headers);
         attempt['status'] = (attempt['media'] as Map)['ok'] == true
             ? 'verified'
             : 'media_failed';
@@ -547,22 +454,16 @@ Future<void> main(List<String> args) async {
           .toList()
         ..sort((a, b) => a.path.compareTo(b.path));
   final results = <Map<String, dynamic>>[];
-  var next = 0;
-  Future<void> worker() async {
-    while (next < files.length) {
-      final file = files[next++];
-      results.add(await audit(file, options));
-    }
-  }
-
-  await Future.wait(
-    List.generate(
-      int.tryParse(options['workers'] ?? '3') ?? 3,
-      (_) => worker(),
-    ),
-  );
+  final workers = int.tryParse(options['workers'] ?? '') ?? 3;
+  if (workers < 1) throw ArgumentError.value(workers, 'workers');
+  await runConcurrent(files.length, workers, (index) async {
+    results.add(await audit(files[index], options));
+  });
   File(
     '${options['out']}/summary.json',
   ).writeAsStringSync(const JsonEncoder.withIndent('  ').convert(results));
-  if (options['validate-only'] == 'true' && results.any((r) => r['status'] != 'validated')) throw StateError('Rule validation failed');
+  if (options['validate-only'] == 'true' &&
+      results.any((r) => r['status'] != 'validated')) {
+    throw StateError('Rule validation failed');
+  }
 }

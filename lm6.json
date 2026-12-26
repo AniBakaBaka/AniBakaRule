@@ -36,8 +36,7 @@
             "url": "/index.php/vod/search/wd/{keyword}.html",
             "readyContains": ["video-img-box", "verify.js", "搜索验证"],
             "rejectContains": ["身份验证", "安全验证"],
-            "timeoutMs": 30000,
-            "settleMs": 0
+            "timeoutMs": 30000
           },
           {
             "op": "searchList",
@@ -70,10 +69,10 @@
             "op": "sniff",
             "goal": "html",
             "url": "{seriesId:raw}",
+            "readySelector": ".module-player-list a[href]",
             "readyContains": ["module-player-list"],
             "rejectContains": ["身份验证", "安全验证"],
-            "timeoutMs": 30000,
-            "settleMs": 2000
+            "timeoutMs": 30000
           },
           {
             "op": "episodes",
@@ -118,11 +117,6 @@
                 }
               ],
               [
-                {
-                  "op": "setVar",
-                  "name": "playref",
-                  "value": "{episodeId:raw}"
-                },
                 {
                   "op": "template",
                   "value": "{page:raw}"
@@ -199,10 +193,6 @@
                   "value": "{url:raw}"
                 },
                 {
-                  "op": "template",
-                  "value": "{type:raw}"
-                },
-                {
                   "op": "first",
                   "branches": [
                     [
@@ -232,11 +222,8 @@
                   "value": "{url:raw}"
                 },
                 {
-                  "op": "template",
-                  "value": "https://yun.92cj.com/{dir:raw}/?type={type}&vid={vid}&referer={playref}"
-                },
-                {
-                  "op": "fetch"
+                  "op": "fetch",
+                  "url": "https://yun.92cj.com/{dir:raw}/?type={type}&vid={vid}&referer={episodeId}"
                 },
                 {
                   "op": "setVar",
@@ -337,10 +324,6 @@
                   "value": "{url:raw}"
                 },
                 {
-                  "op": "template",
-                  "value": "https://yun.92cj.com/{dir:raw}/{api:raw}"
-                },
-                {
                   "op": "fetch",
                   "method": "POST",
                   "contentType": "form",
@@ -354,7 +337,8 @@
                     "token": "{sig:raw}",
                     "act": "{act:raw}",
                     "play": "{play:raw}"
-                  }
+                  },
+                  "url": "https://yun.92cj.com/{dir:raw}/{api:raw}"
                 },
                 {
                   "op": "json",

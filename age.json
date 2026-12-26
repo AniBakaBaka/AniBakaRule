@@ -70,18 +70,9 @@
             "op": "follow"
           },
           {
-            "op": "setVar",
-            "name": "playHtml",
-            "value": "{url:raw}"
-          },
-          {
             "op": "first",
             "branches": [
               [
-                {
-                  "op": "template",
-                  "value": "{playHtml:raw}"
-                },
                 {
                   "op": "select",
                   "css": "iframe",
@@ -95,10 +86,6 @@
               ],
               [
                 {
-                  "op": "template",
-                  "value": "{playHtml:raw}"
-                },
-                {
                   "op": "select",
                   "css": "iframe",
                   "attr": "src"
@@ -110,18 +97,10 @@
               ],
               [
                 {
-                  "op": "template",
-                  "value": "{playHtml:raw}"
-                },
-                {
                   "op": "videoUrl"
                 }
               ],
               [
-                {
-                  "op": "template",
-                  "value": "{playHtml:raw}"
-                },
                 {
                   "op": "select",
                   "css": "iframe",

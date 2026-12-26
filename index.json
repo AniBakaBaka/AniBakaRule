@@ -2,7 +2,7 @@
   "format": "anx-rulehub/2",
   "title": "AniBaka 规则库",
   "intro": "提供各动漫站点的搜索、详情、播放解析规则，支持在 App 内一键安装。",
-  "synced": "2026-12-19T01:25:08.671Z",
+  "synced": "2026-12-26T03:02:39.112Z",
   "entries": [
     {
       "key": "7sefun",
@@ -42,7 +42,7 @@
       "key": "5dm",
       "title": "五弹幕 (5DM)",
       "by": "anibaka",
-      "rev": 1,
+      "rev": 2,
       "intro": "五弹幕动漫源，支持番剧搜索、多线路分集与播放解析。搜索遇到站点验证时使用 WebView。",
       "site": "https://www.5dm.dev/",
       "badge": "https://www.5dm.dev/wp-content/themes/5dm-next/assets/brand/mascot-face-32.png",
@@ -54,7 +54,7 @@
       ],
       "ref": "5dm.json",
       "engine": "anx-rule/2",
-      "contentHash": "06ae64132c7c133ea73810be1596ddef4106ea49e5909b85229d97643ac25bac"
+      "contentHash": "eeb712e31bccf2d1f5d67bb94025a0b5e1aab411e55bec82f1da4680282a843f"
     },
     {
       "key": "ani_pekolove",
@@ -78,7 +78,7 @@
       "key": "lm6",
       "title": "路漫漫动漫",
       "by": "anibaka",
-      "rev": 7,
+      "rev": 8,
       "intro": "路漫漫在线动漫提供日本动漫、国产动漫、动画电影等免费在线观看。",
       "site": "https://m.lm6.net/",
       "badge": "https://m.lm6.net/template/jable/statics/icon/favicon-32x32.png",
@@ -90,7 +90,7 @@
       ],
       "ref": "lm6.json",
       "engine": "anx-rule/2",
-      "contentHash": "d5b1ab5fad781bbc9634ff34bf2406ffb8ea09d8fb5b532cb852d34eb8b8fbdb"
+      "contentHash": "98bf362cafac9706ae89d76de0b4fedd3e72ad3ce1630328e12f1f6c13a0c289"
     },
     {
       "key": "aniwatch",
@@ -252,7 +252,7 @@
       "key": "girigirilove",
       "title": "GirigiriLove",
       "by": "anibaka",
-      "rev": 5,
+      "rev": 6,
       "intro": "GirigiriLove动漫视频源，源网址ani.girigirilove.com",
       "site": "https://ani.girigirilove.com/",
       "badge": "https://ani.girigirilove.com/upload/anime.girigirilove.com_.png",
@@ -263,13 +263,13 @@
       ],
       "ref": "girigirilove.json",
       "engine": "anx-rule/2",
-      "contentHash": "0ea8e7d1dc36490bb692d886914efba4200b50dfb33710444ba5b855fb4a51c0"
+      "contentHash": "b609b089d1f61712aeb72cf8a6352c586e6489349db32220fd6112a5f5d7fbb1"
     },
     {
       "key": "girigirilove_beta",
       "title": "GirigiriLove Beta",
       "by": "anibaka",
-      "rev": 2,
+      "rev": 3,
       "intro": "GirigiriLove Beta 动漫源，支持搜索、多线路分集和直连播放。",
       "site": "https://beta.girigirilove.com/",
       "badge": "https://beta.girigirilove.com/brand/icon.png",
@@ -279,7 +279,7 @@
       ],
       "ref": "girigirilove_beta.json",
       "engine": "anx-rule/2",
-      "contentHash": "cbb4fa961a248f4a861715378d04303c94b2a5d5249675b55e316eb878c06c30"
+      "contentHash": "33b6fcefb3320e4be1c5b62c2f016306c6e1d31771783ac278e7d62a59143e76"
     },
     {
       "key": "xifanacg",
@@ -302,7 +302,7 @@
       "key": "age",
       "title": "AGE动漫",
       "by": "anibaka",
-      "rev": 7,
+      "rev": 8,
       "intro": "AGE动漫视频源，源网址www.agedm.io",
       "site": "https://www.agedm.io/",
       "badge": "https://www.agedm.io/favicon.ico",
@@ -313,7 +313,7 @@
       ],
       "ref": "age.json",
       "engine": "anx-rule/2",
-      "contentHash": "db7a0a641d6447a79bf953ddbdf2d96761658eb9f71537fd4beaf12ef7755568"
+      "contentHash": "e7bdbde267de9822e2fa3d75c858bf0218eeb1e3ca64594e7e200952134a4f29"
     },
     {
       "key": "xigua",
@@ -336,7 +336,7 @@
       "key": "2kdm",
       "title": "MuteFun动漫 (2kdm)",
       "by": "auto-generator",
-      "rev": 9,
+      "rev": 10,
       "intro": "MuteFun动漫网站-无声乐趣，提供日漫、美漫、特摄、日剧等高清在线观看。搜索遇到安全验证时，完成验证后重试。",
       "site": "https://www.mutedm.com/",
       "badge": "https://image1.ljcdn.com/materials/cmsapi/1a5b58f50c23e5475dc6a8bb827035e2.png",
@@ -348,13 +348,13 @@
       ],
       "ref": "2kdm.json",
       "engine": "anx-rule/2",
-      "contentHash": "4bc302851c045cb5492413235c0fb15028b189534dbbb10fd1f5f7202ea650cd"
+      "contentHash": "ddf8045da146ec7e92652b7293dd751f6d151de09c80cee14b31035cb090db87"
     },
     {
       "key": "huazidm",
       "title": "花子动漫",
       "by": "anibaka",
-      "rev": 5,
+      "rev": 6,
       "intro": "通过花子动漫 v2 API 搜索、选集与解析播放地址；搜索遇到站点滑块验证时通过页面完成验证后重试。",
       "site": "https://www.huazidm.com/",
       "badge": "https://www.huazidm.com/huazi.png",
@@ -366,7 +366,7 @@
       ],
       "ref": "huazidm.json",
       "engine": "anx-rule/2",
-      "contentHash": "ac383c847f3385343833a6ecca63c343665147334135980dbc39071494dbadc6"
+      "contentHash": "2622b074a8337cbf3b8139cd731ea1ca2fb667c265f88c0caff86cd5b79ea10d"
     },
     {
       "key": "dmhy",
@@ -457,7 +457,7 @@
       "key": "moonci",
       "title": "Moonci",
       "by": "anibaka",
-      "rev": 7,
+      "rev": 8,
       "intro": "支持月之祠的片名和别名搜索。站内解析失败时，可通过该集标注的稀饭动漫线路取流。",
       "site": "https://www.moonci.com/",
       "badge": "https://www.moonci.com/favicon.ico",
@@ -469,7 +469,7 @@
       ],
       "ref": "moonci.json",
       "engine": "anx-rule/2",
-      "contentHash": "61a5642bf97a3c70b079d13abc7785e62949b9a56982420cfb9ac2077b999283"
+      "contentHash": "d2355ab769309c4250e075ecbd07e2a3e8cf599cdc8ac39cde55dd6cba82bc0c"
     },
     {
       "key": "silisili",
@@ -508,7 +508,7 @@
       "key": "xzhacg",
       "title": "星之海动漫",
       "by": "anibaka",
-      "rev": 2,
+      "rev": 3,
       "intro": "搜索星之海动漫，按站点线路选集并通过 WebView 加载播放器。搜索或详情遇到站点验证时使用 WebView。",
       "site": "https://xzhacg.com/",
       "badge": "https://xzhacg.com/usr/themes/QMHY/assets/images/favicon.png",
@@ -518,7 +518,7 @@
       ],
       "ref": "xzhacg.json",
       "engine": "anx-rule/2",
-      "contentHash": "c3a470b13a3d81a289c2cae59480d56606e48d3eaab536c3ebd966462d674419"
+      "contentHash": "4035f0c78a9bd49d611fd994be3689ce0f2016385befd6926de5fb68d1a99437"
     },
     {
       "key": "bangumi_nl",
